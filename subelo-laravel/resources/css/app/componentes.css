@@ -1,0 +1,3215 @@
+/* ── 4. Componentes ──────────────────────────────────────────────────────── */
+@layer components {
+    /* Botones. En móvil miden 44px de alto (objetivo táctil); en escritorio, 40px */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-control);
+        border: 1px solid transparent;
+        font-size: 0.9375rem;
+        font-weight: 650;
+        line-height: 1.2;
+        cursor: pointer;
+        user-select: none;
+        white-space: nowrap;
+        text-decoration: none;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .btn:active:not(:disabled) {
+        transform: scale(0.97);
+    }
+
+    .btn:disabled,
+    .btn[aria-disabled='true'] {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    @media (min-width: 40rem) {
+        .btn {
+            min-height: 2.5rem;
+        }
+    }
+
+    .btn-primary {
+        background-color: var(--brand);
+        color: var(--on-brand);
+    }
+
+    .btn-secondary {
+        background-color: var(--surface);
+        color: var(--ink);
+        border-color: var(--line-strong);
+    }
+
+    .btn-danger {
+        background-color: var(--danger);
+        color: var(--on-danger);
+    }
+
+    .btn-ghost {
+        background-color: transparent;
+        color: var(--muted);
+    }
+
+    /* Acción principal neutra (paneles: el verde queda para publicar y votar) */
+    .btn-neutral {
+        background-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    /* Sancionar: tarjeta amarilla del árbitro */
+    .btn-warn {
+        background-color: var(--warn);
+        color: #2a1f00;
+    }
+
+    .btn-sm {
+        min-height: 2.75rem;
+        padding: 0.375rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    @media (min-width: 40rem) {
+        .btn-sm {
+            min-height: 2.125rem;
+        }
+    }
+
+    /* Guardar o copiar enlace: botón de solo icono en la fila y el detalle (44px en móvil, 36px en escritorio).
+       Guardado, en tinta y con el marcador relleno. */
+    .bookmark-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding-inline: 0.5rem;
+        border-radius: var(--radius-control);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--muted);
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .bookmark-btn[aria-pressed='true'] {
+        color: var(--ink);
+    }
+
+    .bookmark-btn:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+
+    .bookmark-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    @media (min-width: 40rem) {
+        .bookmark-btn {
+            min-width: 2.25rem;
+            min-height: 2.25rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .bookmark-btn:hover:not(:disabled) {
+            background-color: var(--sunken);
+            color: var(--ink);
+        }
+    }
+
+    /* «Estuve allí» y acciones con texto del pie del post: misma altura que el marcador y guardar */
+    .presence-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding-inline: 0.5rem;
+        border-radius: var(--radius-control);
+        color: var(--muted);
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .presence-btn i {
+        color: inherit;
+    }
+
+    .presence-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.375rem;
+        height: 1.375rem;
+        padding-inline: 0.35rem;
+        border-radius: 999px;
+        background-color: var(--sunken);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-stretch: 82%;
+        font-weight: 720;
+        font-variant-numeric: tabular-nums;
+        font-size: 0.8125rem;
+        line-height: 1;
+    }
+
+    .presence-btn[aria-pressed='true'] {
+        color: var(--ink);
+    }
+
+    .presence-btn[aria-pressed='true'] i {
+        color: var(--brand-text);
+    }
+
+    .presence-btn[aria-pressed='true'] .presence-count {
+        background-color: var(--brand-soft);
+        color: var(--brand-text);
+    }
+
+    .presence-btn:active:not(:disabled, .is-static) {
+        transform: scale(0.96);
+    }
+
+    .presence-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* El autor solo ve el recuento (no es un botón) */
+    .presence-btn.is-static {
+        padding-inline: 0.25rem;
+        color: var(--muted);
+        cursor: default;
+    }
+
+    @media (max-width: 39.99rem) {
+        .bookmark-btn {
+            min-width: 2rem;
+            padding-inline: 0.25rem;
+        }
+
+        .presence-btn {
+            gap: 0.25rem;
+            padding-inline: 0.2rem;
+            font-size: 0.8125rem;
+        }
+    }
+
+    @media (min-width: 40rem) {
+        .presence-btn {
+            min-height: 2.25rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .presence-btn:not(:disabled, .is-static):hover {
+            background-color: var(--sunken);
+            color: var(--ink);
+        }
+    }
+
+    /* Sello «Resultado verificado»: neutro, con el check en la marca. No se pulsa. */
+    .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.55rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 0.375rem;
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 650;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .verified-badge i {
+        color: var(--brand-text);
+    }
+
+    /* Seguidores, seguidos y «Seguir» en la cabecera del perfil (sobre el césped, oscuro en los
+       dos temas). La menta solo en el botón cuando invita a seguir; siguiendo, queda en línea. */
+    .follow-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgb(255 255 255 / 0.2);
+    }
+
+    .follow-counts {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .follow-counts > div {
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: baseline;
+        gap: 0.4rem;
+    }
+
+    .follow-counts dt {
+        font-size: 0.875rem;
+        color: rgb(255 255 255 / 0.8);
+    }
+
+    .follow-counts dd {
+        font-size: 1.375rem;
+        line-height: 1;
+        color: #ffffff;
+    }
+
+    .follow-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        min-width: 8.5rem;
+        padding-inline: 1.125rem;
+        border: 1px solid var(--color-mint);
+        border-radius: 999px;
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+        font-size: 0.9375rem;
+        font-weight: 650;
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .follow-btn[aria-pressed='true'] {
+        border-color: rgb(255 255 255 / 0.5);
+        background-color: transparent;
+        color: #ffffff;
+    }
+
+    .follow-btn:active:not(:disabled) {
+        transform: scale(0.96);
+    }
+
+    .follow-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    .follow-btn:focus-visible {
+        outline: 2px solid #ffffff;
+        outline-offset: 2px;
+    }
+
+    @media (min-width: 40rem) {
+        .follow-btn {
+            min-height: 2.5rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .follow-btn:not(:disabled, [aria-pressed='true']):hover {
+            background-color: #ffffff;
+            border-color: #ffffff;
+        }
+
+        .follow-btn[aria-pressed='true']:not(:disabled):hover {
+            border-color: #ffffff;
+            background-color: rgb(255 255 255 / 0.1);
+        }
+    }
+
+    /* Pestañas del Inicio: «Todos», «Para ti» y «Siguiendo» (solo con sesión). Subrayado de la marca en la activa. */
+    .feed-tabs {
+        display: flex;
+        gap: 1.125rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 40rem) {
+        .feed-tabs {
+            gap: 1.5rem;
+        }
+    }
+
+    .feed-tab {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding-block: 0.25rem;
+        color: var(--muted);
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: color 150ms ease;
+    }
+
+    .feed-tab::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: -1px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: var(--ink);
+        transform: scaleX(0);
+        transition: transform 200ms var(--ease-out-strong);
+    }
+
+    .feed-tab[aria-pressed='true'] {
+        color: var(--ink);
+    }
+
+    /* Cuatro pestañas a 390 px: en móvil, solo el texto (Font Awesome se oculta con --fa-display) */
+    @media (max-width: 39.99rem) {
+        .feed-tab i {
+            --fa-display: none;
+        }
+    }
+
+    .feed-tab[aria-pressed='true']::after {
+        transform: scaleX(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .feed-tab:hover {
+            color: var(--ink);
+        }
+    }
+
+    /* Botón de solo icono: cuadrado, 44px en móvil */
+    .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: var(--radius-control);
+        color: var(--muted);
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .icon-btn:active:not(:disabled) {
+        transform: scale(0.94);
+    }
+
+    .icon-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* Iconos de panel: rojo solo para borrar, ámbar para sancionar */
+    .icon-btn-danger {
+        color: var(--danger-text);
+    }
+
+    .icon-btn-warn {
+        color: var(--warn-text);
+    }
+
+    @media (min-width: 40rem) {
+        .icon-btn {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--brand-hover);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--sunken);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-neutral:hover:not(:disabled) {
+            background-color: color-mix(in oklab, var(--ink) 85%, var(--canvas));
+        }
+
+        .btn-warn:hover:not(:disabled) {
+            background-color: #ffc928;
+        }
+
+        .icon-btn-danger:hover:not(:disabled) {
+            background-color: var(--danger-soft);
+        }
+
+        .icon-btn-warn:hover:not(:disabled) {
+            background-color: var(--warn-soft);
+        }
+
+        .btn-ghost:hover:not(:disabled),
+        .icon-btn:hover:not(:disabled):not(.icon-btn-danger, .icon-btn-warn) {
+            background-color: var(--sunken);
+            color: var(--ink);
+        }
+    }
+
+    /* Tarjeta: solo donde agrupa de verdad (formularios, perfil de cuenta, modales).
+       Las listas de posts y las tablas de los paneles van sin caja. */
+    .card {
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+    }
+
+    .dark .card {
+        box-shadow: none;
+    }
+
+    /* La clasificación: filas separadas por una línea, como una tabla de liga.
+       Tras el 3.º, una línea más gruesa marca el podio. */
+    .standings {
+        border-top: 1px solid var(--line-strong);
+    }
+
+    .post-row {
+        position: relative;
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    /* Comentario del post: referencia para la banda del teclado */
+    .comment {
+        position: relative;
+    }
+
+    /* Respuestas de un comentario (hilos): una línea fina que agrupa la conversación, alineada
+       con el centro del avatar del comentario padre (size-9 en nivel 1, size-7 en nivel 2). */
+    .comment-replies {
+        margin-top: 0.125rem;
+        margin-inline-start: 1.0625rem;
+        padding-inline-start: 0.75rem;
+        border-inline-start: 2px solid var(--line-strong);
+    }
+
+    .comment-replies .comment-replies {
+        margin-inline-start: 0.8125rem;
+        padding-inline-start: 0.625rem;
+    }
+
+    @media (min-width: 40rem) {
+        .comment-replies {
+            margin-top: 0.25rem;
+            padding-inline-start: 1.125rem;
+        }
+
+        .comment-replies .comment-replies {
+            padding-inline-start: 1rem;
+        }
+    }
+
+    /* Botones de acción de cada comentario (Votar, Responder, Editar, Reportar, Destacar, Eliminar) */
+    .comment-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 0.125rem;
+        margin-top: 0.125rem;
+    }
+
+    .comment-actions .scoreboard-inline {
+        min-height: 2rem;
+        min-width: 2.625rem;
+        padding: 0.2rem 0.55rem;
+        gap: 0.25rem;
+        margin-inline-end: 0.125rem;
+    }
+
+    .comment-actions .scoreboard-inline .scoreboard-count {
+        font-size: 0.9375rem;
+    }
+
+    .comment-action {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        min-height: 2.125rem;
+        padding-inline: 0.3rem;
+        border-radius: var(--radius-control);
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+            background-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .comment-action i {
+        font-size: 0.7rem;
+    }
+
+    /* Enlaces e inline compactos: zona táctil de 44 px en móvil sin deformar la fila */
+    .comment-action:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    /* Móvil: aspecto compacto, pero objetivos táctiles de 44 px */
+    @media (max-width: 39.99rem) {
+        .comment-action {
+            min-height: 2.75rem;
+        }
+
+        .comment-actions .scoreboard-inline,
+        .comment-author,
+        .post-author-link {
+            position: relative;
+        }
+
+        .comment-actions .scoreboard-inline::before,
+        .comment-author::before,
+        .post-author-link::before {
+            content: '';
+            position: absolute;
+            inset-inline: 0;
+            top: 50%;
+            height: 2.75rem;
+            transform: translateY(-50%);
+        }
+    }
+
+    @media (min-width: 40rem) {
+        .comment-actions {
+            gap: 0.25rem 0.625rem;
+            margin-top: 0.375rem;
+        }
+
+        .comment-actions .scoreboard-inline {
+            min-height: 2.125rem;
+            min-width: 3.25rem;
+            padding: 0.25rem 0.75rem;
+            gap: 0.4rem;
+            margin-inline-end: 0.25rem;
+        }
+
+        .comment-actions .scoreboard-inline .scoreboard-count {
+            font-size: 1rem;
+        }
+
+        .comment-action {
+            min-height: 2.125rem;
+            padding-inline: 0.5rem;
+            gap: 0.35rem;
+            font-size: 0.875rem;
+        }
+
+        .comment-action i {
+            font-size: 0.75rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .comment-action:hover:not(:disabled) {
+            background-color: var(--sunken);
+            color: var(--ink);
+        }
+
+        .comment-action-danger:hover:not(:disabled) {
+            background-color: var(--danger-soft);
+            color: var(--danger-text);
+        }
+    }
+
+    /* «Respondiendo a @usuario · Cancelar», encima del campo del comentario */
+    .reply-target {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .reply-target strong {
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    /* Comentario destacado por el autor: caja propia en superficie con filete de marca a la
+       izquierda y etiqueta encima, para que nunca se confunda con la línea lateral de respuestas. */
+    .comment.is-pinned {
+        margin-inline: -0.375rem;
+        padding: 0.875rem 0.75rem 0.5rem;
+        border: 1px solid var(--line-strong);
+        border-inline-start: 3px solid var(--brand);
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+    }
+
+    .comment.is-pinned + .comment-replies {
+        margin-top: 0.5rem;
+    }
+
+    @media (min-width: 40rem) {
+        .comment.is-pinned {
+            margin-inline: 0;
+            padding: 1rem 1.25rem 0.75rem;
+        }
+    }
+
+    .pinned-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-bottom: 0.25rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--brand-text);
+    }
+
+    .pinned-label i {
+        font-size: 0.6875rem;
+        transform: rotate(30deg);
+    }
+
+    /* Fila señalada con el teclado (atajos J / K): una banda menta a la izquierda, fuera del texto */
+    .post-row.is-kbd-focus::before,
+    .squad-row.is-kbd-focus::before,
+    .comment.is-kbd-focus::before {
+        content: '';
+        position: absolute;
+        inset-block: 0.75rem;
+        left: 0.25rem;
+        width: 3px;
+        border-radius: 999px;
+        background-color: var(--brand);
+    }
+
+    /* Título de la fila: más grande en el podio. El tamaño vive aquí (no en utilidades)
+       para que la vista compacta pueda cambiarlo. */
+    .row-title {
+        font-size: 1.5rem;
+    }
+
+    .row-title.is-podium {
+        font-size: 1.75rem;
+    }
+
+    @media (min-width: 40rem) {
+        .row-title {
+            font-size: 1.75rem;
+        }
+
+        .row-title.is-podium {
+            font-size: 2.125rem;
+        }
+    }
+
+    /* El subrayado se dibuja de izquierda a derecha al pasar el ratón */
+    .row-title a {
+        padding-block: 0.25rem;
+        background-image: linear-gradient(currentColor, currentColor);
+        background-repeat: no-repeat;
+        background-position: 0 92%;
+        background-size: 0% 2px;
+        transition:
+            background-size 260ms var(--ease-out-strong),
+            color 150ms ease;
+    }
+
+    .row-cover img {
+        transition: transform 400ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .row-title a:hover {
+            background-size: 100% 2px;
+        }
+
+        .post-row:hover .row-cover img {
+            transform: scale(1.04);
+        }
+    }
+
+    /* Vista compacta (botón de densidad del Inicio): sin extracto ni portada, filas más juntas */
+    [data-density='compact'] .post-row {
+        padding-block: 0.75rem;
+    }
+
+    [data-density='compact'] .post-row :is(.row-excerpt, .row-cover) {
+        display: none;
+    }
+
+    [data-density='compact'] .post-row .row-title {
+        font-size: 1.375rem;
+    }
+
+    [data-density='compact'] .post-row .rank.is-podium {
+        font-size: 1.5rem;
+    }
+
+    .standings.is-ranked > .post-row:nth-child(3) {
+        border-bottom: 2px solid var(--line-strong);
+    }
+
+    @media (min-width: 40rem) {
+        .post-row {
+            padding-inline: 0;
+        }
+
+        .post-row.is-kbd-focus::before,
+        .squad-row.is-kbd-focus::before,
+        .comment.is-kbd-focus::before {
+            left: -0.875rem;
+        }
+    }
+
+    /* Los comentarios no tienen relleno lateral propio: en móvil la banda va en el margen de la sección */
+    .comment.is-kbd-focus::before {
+        left: -0.625rem;
+    }
+
+    /* Mapa de actividad del perfil: una columna por semana (lunes arriba), un cuadro por día.
+       Intensidad en tinta sobre el fondo hundido: cambia sola con el tema. */
+    .heatmap-scroll {
+        display: flex;
+        /* Al revés para que el desplazamiento empiece por el final (lo más reciente) */
+        flex-direction: row-reverse;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+        border-radius: 0.25rem;
+        scrollbar-width: thin;
+    }
+
+    .heatmap {
+        --heat-cell: 0.75rem;
+        --heat-gap: 0.1875rem;
+        display: grid;
+        grid-template-columns: auto auto;
+        gap: 0.375rem 0.5rem;
+        flex-shrink: 0;
+        margin-inline-end: auto;
+    }
+
+    .heatmap-months {
+        grid-column: 2;
+        display: grid;
+        grid-template-columns: repeat(26, var(--heat-cell));
+        gap: var(--heat-gap);
+        font-size: 0.6875rem;
+        line-height: 1;
+        color: var(--muted);
+    }
+
+    .heatmap-months span {
+        white-space: nowrap;
+    }
+
+    .heatmap-days {
+        display: grid;
+        grid-template-rows: repeat(7, var(--heat-cell));
+        gap: var(--heat-gap);
+        font-size: 0.625rem;
+        line-height: var(--heat-cell);
+        color: var(--muted);
+    }
+
+    .heatmap-grid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-template-rows: repeat(7, var(--heat-cell));
+        grid-auto-columns: var(--heat-cell);
+        gap: var(--heat-gap);
+    }
+
+    .heat,
+    .heat-empty {
+        display: block;
+        width: var(--heat-cell, 0.75rem);
+        height: var(--heat-cell, 0.75rem);
+        border-radius: 0.1875rem;
+    }
+
+    .heatmap-grid .heat {
+        transition: transform 140ms var(--ease-out-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .heatmap-grid .heat:hover {
+            position: relative;
+            z-index: 1;
+            transform: scale(1.24);
+        }
+    }
+
+    .heatmap-scroll.is-empty {
+        opacity: 0.82;
+    }
+
+    .heat-0 {
+        background-color: var(--sunken);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
+
+    /* Tonos del verde de la marca: 5 niveles bien distinguibles en claro y en oscuro (leyenda incluida) */
+    .heat-1 { background-color: color-mix(in oklab, var(--brand) 22%, var(--surface)); }
+    .heat-2 { background-color: color-mix(in oklab, var(--brand) 48%, var(--surface)); }
+    .heat-3 { background-color: color-mix(in oklab, var(--brand) 76%, var(--surface)); }
+    .heat-4 { background-color: var(--brand-hover); }
+
+    .dark .heat-1 { background-color: color-mix(in oklab, var(--brand) 20%, var(--sunken)); }
+    .dark .heat-2 { background-color: color-mix(in oklab, var(--brand) 44%, var(--sunken)); }
+    .dark .heat-3 { background-color: color-mix(in oklab, var(--brand) 72%, var(--sunken)); }
+    .dark .heat-4 { background-color: var(--brand); }
+
+    @media (min-width: 40rem) {
+        .heatmap {
+            --heat-cell: 1.125rem;
+            --heat-gap: 0.25rem;
+        }
+    }
+
+    /* «Ranking»: fila de jugador en la tabla de reputación (puesto, avatar, nombre y puntos) */
+    .squad-row {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .squad-row.is-podium {
+        padding-block: 1rem;
+    }
+
+    .squad-row.is-podium [data-author-avatar] {
+        box-shadow: 0 0 0 2px var(--surface), 0 0 0 3px var(--line-strong);
+    }
+
+    .standings.is-ranked > .squad-row:nth-child(3) {
+        border-bottom: 2px solid var(--line-strong);
+    }
+
+    .squad-row .rank {
+        flex-shrink: 0;
+        width: 1.5rem;
+        margin-bottom: 0;
+    }
+
+    /* Puntos a la derecha, con la distancia al líder debajo */
+    .squad-points {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        flex-shrink: 0;
+        gap: 0.2rem;
+        text-align: right;
+        line-height: 1.2;
+    }
+
+    @media (min-width: 40rem) {
+        .squad-row {
+            gap: 1.25rem;
+            padding-inline: 0;
+        }
+
+        .squad-row .rank {
+            width: 2.5rem;
+        }
+    }
+
+    /* MVP de la semana: una ficha de partido. Superficie del tema con borde fino; el único
+       acento es la menta del trofeo y la raya bajo la cifra. La cifra va separada por una línea
+       discontinua, como el resguardo de una entrada. En móvil va de lado a lado, como las filas. */
+    .mvp {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding: 1.125rem 1rem;
+        border-block: 1px solid var(--line-strong);
+        background-color: var(--surface);
+        color: var(--ink);
+    }
+
+    @media (min-width: 40rem) {
+        .mvp {
+            flex-direction: row;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.25rem 1.5rem;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-card);
+        }
+    }
+
+    .mvp-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    /* El trofeo en su ficha menta: el acento de la pieza. --fa-display porque Font Awesome
+       declara el display de los iconos fuera de las capas. */
+    .mvp-label i {
+        --fa-display: grid;
+        display: grid;
+        place-items: center;
+        width: 1.625rem;
+        height: 1.625rem;
+        border-radius: 0.5rem;
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+        font-size: 0.75rem;
+    }
+
+    .mvp-title a {
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.16em;
+        transition: text-decoration-color 150ms ease;
+    }
+
+    .mvp-title a:hover {
+        text-decoration-color: var(--brand);
+    }
+
+    .mvp-author {
+        color: var(--ink);
+    }
+
+    /* Votos de la semana: en móvil va abajo a la izquierda (libre del robot flotante) y desde sm a la derecha */
+    .mvp-score {
+        display: flex;
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: flex-start;
+        flex-shrink: 0;
+        gap: 0.625rem;
+        padding-top: 0.75rem;
+        padding-inline-end: 3.75rem;
+        border-top: 1px dashed var(--line-strong);
+        text-align: left;
+        line-height: 1.25;
+        font-size: 0.8125rem;
+        color: var(--muted);
+    }
+
+    .mvp-score br {
+        display: none;
+    }
+
+    @media (min-width: 40rem) {
+        .mvp-score {
+            flex-direction: column;
+            align-items: center;
+            align-self: stretch;
+            justify-content: center;
+            gap: 0.5rem;
+            padding-top: 0;
+            padding-inline-end: 0;
+            padding-inline-start: 1.5rem;
+            border-top: 0;
+            border-inline-start: 1px dashed var(--line-strong);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .mvp-score br {
+            display: inline;
+        }
+    }
+
+    /* La cifra en tinta, con una raya menta corta debajo (el detalle de color) */
+    .mvp-digits {
+        position: relative;
+        min-width: auto;
+        padding-bottom: 0.375rem;
+        color: var(--ink);
+        font-size: 2rem;
+    }
+
+    .mvp-digits::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 1.75rem;
+        height: 3px;
+        border-radius: 999px;
+        background-color: var(--color-mint);
+    }
+
+    @media (min-width: 40rem) {
+        .mvp-digits {
+            min-width: 4.5rem;
+            padding-bottom: 0.5rem;
+            font-size: 3.25rem;
+        }
+
+        .mvp-digits::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    }
+
+    /* Posición en la clasificación (encima del marcador) */
+    .rank {
+        display: block;
+        margin-bottom: 0.5rem;
+        text-align: center;
+        font-family: var(--font-display);
+        font-stretch: 78%;
+        font-weight: 760;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+        font-size: 1.125rem;
+        color: var(--muted);
+    }
+
+    .rank.is-podium {
+        font-size: 2.25rem;
+        color: var(--ink);
+    }
+
+    /* Sección de panel: título y tabla, sin caja alrededor */
+    .panel-section {
+        scroll-margin-top: 8.5rem;
+    }
+
+    /* Secciones del panel: la fila se queda pegada bajo la cabecera para saltar de una a otra */
+    .panel-nav {
+        position: sticky;
+        top: 4rem;
+        z-index: 40;
+        padding-block: 0.625rem;
+        background-color: color-mix(in oklab, var(--canvas) 86%, transparent);
+        backdrop-filter: blur(12px);
+    }
+
+    .panel-section-head {
+        padding: 0 1rem 0.75rem;
+    }
+
+    @media (min-width: 40rem) {
+        .panel-section-head {
+            padding-inline: 0;
+        }
+    }
+
+    /* Ficha de deporte */
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.6rem;
+        border-radius: 0.375rem;
+        background-color: var(--cat-fill);
+        color: var(--cat-on);
+        font-size: 0.8125rem;
+        font-weight: 650;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Insignia de nivel de reputación. No se pulsa, así que es neutra;
+       solo el nivel más alto va rellena, en tinta. */
+    .level-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.6rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 650;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .level-badge i {
+        font-size: 0.6875rem;
+        color: var(--muted);
+    }
+
+    .level-badge.level-leyenda {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    .level-badge.level-leyenda i {
+        color: inherit;
+    }
+
+    /* Sobre el césped del perfil (.pitch), que es oscuro en los dos temas */
+    .level-badge-on-dark,
+    .level-badge-on-dark.level-leyenda {
+        background-color: rgb(255 255 255 / 0.12);
+        border-color: rgb(255 255 255 / 0.35);
+        color: #ffffff;
+    }
+
+    .level-badge-on-dark i {
+        color: rgb(255 255 255 / 0.8);
+    }
+
+    /* Felicitación por subir de nivel (Inicio, una vez). Superficie del tema con borde fino y el
+       icono del nivel en tinta; el confeti sale por encima y se borra solo. */
+    .level-up {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 1rem 1.125rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+    }
+
+    .level-up-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 999px;
+        background-color: var(--ink);
+        color: var(--canvas);
+        font-size: 1.125rem;
+    }
+
+    .level-up-kicker {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--brand-text);
+    }
+
+    .confetti-layer {
+        position: absolute;
+        inset: 0;
+        overflow: visible;
+        pointer-events: none;
+    }
+
+    .confetti-piece {
+        position: absolute;
+        top: 0.5rem;
+        width: 0.375rem;
+        height: 0.625rem;
+        border-radius: 1px;
+        opacity: 0;
+    }
+
+    @media (min-width: 40rem) {
+        .level-up {
+            padding: 1.25rem 1.5rem;
+        }
+    }
+
+    /* Perfil público como carta de jugador. Cara de césped (la marca del perfil) y, debajo, la
+       superficie del tema con las cifras y las medallas. Borde fino y sombra neutra, sin brillos
+       difusos ni degradados. La inclinación y el reflejo plano los mueve app.js (data-tilt). */
+    .player-card {
+        position: relative;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+        overflow: hidden;
+        box-shadow: var(--shadow-card);
+        transition: border-color 180ms ease;
+    }
+
+    .dark .player-card {
+        box-shadow: none;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .player-card:hover {
+            border-color: color-mix(in oklab, var(--ink) 28%, var(--line-strong));
+        }
+    }
+
+    .player-card-face {
+        padding: 1.25rem 1.25rem 1rem;
+    }
+
+    /* Reflejo plano de carta coleccionable: dos bandas blancas lisas inclinadas (sin degradados
+       ni desenfoques) que se deslizan detrás del contenido cuando el ratón inclina la carta. */
+    .player-card-sheen {
+        position: absolute;
+        top: -50%;
+        left: 36%;
+        z-index: 0;
+        width: 22%;
+        height: 200%;
+        background-color: rgb(255 255 255 / 0.08);
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(-22deg);
+        pointer-events: none;
+        will-change: transform, opacity;
+    }
+
+    .player-card-sheen::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: calc(100% + 0.5rem);
+        width: 24%;
+        height: 100%;
+        background-color: rgb(255 255 255 / 0.045);
+    }
+
+    .player-card-top,
+    .player-card-face .follow-bar {
+        position: relative;
+        z-index: 1;
+    }
+
+    .player-card-top {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            'avatar rating'
+            'info info';
+        align-items: center;
+        gap: 1rem 1.25rem;
+    }
+
+    .player-card-top > .min-w-0 {
+        grid-area: info;
+    }
+
+    .player-card-avatar {
+        grid-area: avatar;
+        box-shadow: 0 0 0 3px rgb(255 255 255 / 0.88), 0 0 0 5px rgb(0 0 0 / 0.18);
+    }
+
+    /* Valoración: la cifra grande arriba, «puntos» y el icono del nivel debajo */
+    .player-card-rating {
+        grid-area: rating;
+        justify-self: end;
+        display: grid;
+        justify-items: center;
+        gap: 0.125rem;
+        min-width: 5.25rem;
+        padding: 0.6rem 0.8rem;
+        border: 1px solid rgb(255 255 255 / 0.35);
+        border-top: 3px solid var(--color-mint);
+        border-radius: 0.75rem;
+        background-color: rgb(0 0 0 / 0.24);
+        color: #ffffff;
+        line-height: 1;
+    }
+
+    .player-card-rating .score {
+        font-size: 2.375rem;
+    }
+
+    .player-card-rating-label {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 0.78);
+    }
+
+    .player-card-rating i {
+        margin-top: 0.25rem;
+        font-size: 0.875rem;
+        color: var(--color-mint);
+    }
+
+    /* Las cifras: tres celdas iguales con un filete entre ellas */
+    .player-card-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .player-card-stats > div {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 0.2rem;
+        min-width: 0;
+        padding: 0.95rem 0.375rem;
+    }
+
+    .player-card-stats > div + div {
+        border-left: 1px solid var(--line);
+    }
+
+    .player-card-stats dt {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .player-card-stats dd {
+        font-size: 1.875rem;
+        line-height: 1;
+        color: var(--ink);
+    }
+
+    .player-card-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        padding: 0.75rem 1.25rem;
+        background-color: color-mix(in oklab, var(--sunken) 52%, var(--surface));
+    }
+
+    .player-card-medals {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .player-card-medal {
+        display: grid;
+        place-items: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        background-color: var(--ink);
+        color: var(--canvas);
+        font-size: 0.8125rem;
+        cursor: default;
+        transition: transform 160ms var(--ease-out-strong);
+    }
+
+    .player-card-medal:not(.is-pending) {
+        box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 1px var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .player-card-medal:not(.is-pending):hover {
+            transform: scale(1.1);
+        }
+    }
+
+    .player-card-medal.is-pending {
+        background-color: transparent;
+        border: 1.5px dashed var(--line-strong);
+        color: var(--muted);
+    }
+
+    .player-card-mod {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.625rem 1.25rem;
+        border-top: 1px solid var(--line);
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    @media (min-width: 40rem) {
+        .player-card-face {
+            padding: 1.75rem 2rem 1.25rem;
+        }
+
+        /* En escritorio, una fila: avatar, nombre y chapitas, y la valoración a la derecha */
+        .player-card-top {
+            grid-template-columns: auto 1fr auto;
+            grid-template-areas: 'avatar info rating';
+            gap: 1.5rem;
+        }
+
+        .player-card-foot,
+        .player-card-mod {
+            padding-inline: 2rem;
+        }
+    }
+
+    /* Inclinación con el ratón: solo la carta y su reflejo plano se mueven (app.js).
+       Se queda plana con movimiento reducido o en pantallas táctiles. */
+    .player-card[data-tilting] {
+        will-change: transform;
+    }
+
+    /* Cabecera común de las secciones del perfil: mismo pulso editorial en reputación,
+       trofeos, actividad y crónicas */
+    .profile-section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.375rem 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .profile-section-meta {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .profile-posts-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    /* Chapitas del perfil (racha, cronista, recién llegado): sobre el césped, como la insignia de
+       nivel pero sin relleno, para que el nivel siga mandando. Neutras: no se pulsan. */
+    .chapita {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.6rem;
+        border: 1px solid rgb(255 255 255 / 0.32);
+        border-radius: 999px;
+        background-color: rgb(0 0 0 / 0.18);
+        color: rgb(255 255 255 / 0.94);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        cursor: default;
+    }
+
+    .chapita i {
+        font-size: 0.75rem;
+        color: rgb(255 255 255 / 0.7);
+    }
+
+    /* Barra de progreso hasta el siguiente nivel */
+    .level-progress {
+        height: 0.625rem;
+        border-radius: 999px;
+        background-color: var(--sunken);
+        box-shadow: inset 0 0 0 1px var(--line);
+        overflow: hidden;
+    }
+
+    .level-progress-fill {
+        height: 100%;
+        border-radius: inherit;
+        background-color: var(--ink);
+    }
+
+    /* Medalla del perfil: ficha limpia; conseguida con sello en tinta de doble anillo,
+       pendiente apagada sobre fondo hundido y borde discontinuo */
+    .medal {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 0.75rem 0.875rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-control);
+        background-color: var(--surface);
+        transition: border-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .medal:not(.is-pending):hover {
+            border-color: var(--line-strong);
+        }
+    }
+
+    .medal-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 999px;
+        background-color: var(--ink);
+        color: var(--canvas);
+        box-shadow: inset 0 0 0 2.5px var(--surface), 0 0 0 1.5px var(--ink);
+    }
+
+    .medal-name {
+        font-weight: 650;
+        color: var(--ink);
+    }
+
+    .medal.is-pending {
+        border-style: dashed;
+        border-color: var(--line-strong);
+        background-color: color-mix(in oklab, var(--sunken) 65%, var(--surface));
+    }
+
+    .medal.is-pending .medal-icon {
+        background-color: transparent;
+        border: 1.5px dashed var(--line-strong);
+        box-shadow: none;
+        color: var(--muted);
+    }
+
+    .medal.is-pending .medal-name {
+        color: var(--muted);
+    }
+
+    .medal-state {
+        margin-inline-start: 0.375rem;
+        padding: 0.05rem 0.45rem;
+        border: 1px solid var(--line);
+        border-radius: 0.375rem;
+        background-color: var(--surface);
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    /* Ficha-filtro de la portada (botón): apagada por defecto para no competir con los controles
+       principales; al elegirse se rellena en tinta («Todos») o con el color de su deporte. */
+    .filter-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background-color: transparent;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .filter-chip:active {
+        transform: scale(0.97);
+    }
+
+    /* Seleccionada: «Todos» en tinta; un deporte, con su color */
+    .filter-chip[aria-pressed='true'] {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    .filter-chip.cat[aria-pressed='true'] {
+        background-color: var(--cat-fill);
+        border-color: var(--cat-fill);
+        color: var(--cat-on);
+    }
+
+    @media (min-width: 40rem) {
+        .filter-chip {
+            min-height: 1.875rem;
+            padding: 0.2rem 0.375rem;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .filter-chip:hover:not([aria-pressed='true']) {
+            background-color: var(--sunken);
+            border-color: var(--line-strong);
+            color: var(--ink);
+        }
+    }
+
+    /* Icono del deporte en su ficha: apagado hasta que se elige (entonces toma el color de la ficha) */
+    .filter-chip-icon {
+        font-size: 0.8125rem;
+        color: var(--muted);
+    }
+
+    .filter-chip[aria-pressed='true'] .filter-chip-icon {
+        color: inherit;
+    }
+
+    /* En móvil la tira de deportes se desplaza a los lados: el borde derecho se desvanece para
+       avisar de que hay más opciones, sin salirse del contenedor ni crear scroll en la página. */
+    @media (max-width: 39.99rem) {
+        .sport-strip {
+            padding-inline-end: 1.5rem;
+            mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 2rem), transparent 100%);
+        }
+    }
+
+    /* Botón desplegable de la barra de filtros («Tipo», «Fechas»): mismo alto que el buscador (44px);
+       con filtro activo se rellena de tinta. */
+    .filter-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding: 0.375rem 0.95rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .filter-trigger:active {
+        transform: scale(0.97);
+    }
+
+    .filter-trigger[data-active] {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .filter-trigger:hover:not([data-active]) {
+            background-color: var(--sunken);
+        }
+    }
+
+    /* Panel desplegable de «Tipo» en el Inicio */
+    .kind-menu {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        z-index: 40;
+        width: min(19rem, calc(100vw - 2rem));
+        padding: 0.375rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-card);
+        background-color: var(--raised);
+        color: var(--ink);
+        box-shadow: var(--shadow-pop);
+    }
+
+    .kind-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.625rem;
+        border-radius: var(--radius-control);
+        color: var(--ink);
+        text-align: start;
+        cursor: pointer;
+        transition: background-color 150ms ease;
+    }
+
+    .kind-menu-item:focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: -2px;
+        background-color: var(--sunken);
+    }
+
+    .kind-menu-icon {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+        border-radius: 0.5rem;
+        background-color: var(--sunken);
+        color: var(--muted);
+        font-size: 0.8125rem;
+    }
+
+    .kind-menu-item[aria-checked='true'] .kind-menu-icon {
+        background-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    .kind-menu-title {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 650;
+        line-height: 1.25;
+        color: var(--ink);
+    }
+
+    .kind-menu-desc {
+        display: block;
+        margin-top: 0.1rem;
+        font-size: 0.75rem;
+        line-height: 1.3;
+        color: var(--muted);
+    }
+
+    .kind-menu-check {
+         --fa-display: none;
+        flex-shrink: 0;
+        font-size: 0.8125rem;
+        color: var(--ink);
+    }
+
+    .kind-menu-item[aria-checked='true'] .kind-menu-check {
+        --fa-display: inline-block;
+    }
+
+    @media (max-width: 39.99rem) {
+        .kind-menu {
+            right: auto;
+            left: 0;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .kind-menu-item:hover {
+            background-color: var(--sunken);
+        }
+    }
+
+    /* Ficha del tipo en la fila y el detalle: neutra (los deportes ya llevan el color), con borde fino */
+    .kind-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.55rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 0.375rem;
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .kind-chip i {
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    /* «Faltan jugadores» completo: el icono de la ficha pasa a la marca */
+    .kind-chip[data-full] i {
+        color: var(--brand-text);
+    }
+
+    /* Convocatoria de «Faltan jugadores»: plazas en rejilla. Ocupada = avatar y nombre; libre = un
+       hueco con borde discontinuo y su número de dorsal. Sin caja: línea arriba y abajo, como las filas. */
+    .lineup {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .lineup-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+    }
+
+    .lineup-status {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.35rem;
+        font-size: 0.9375rem;
+    }
+
+    .lineup-status .score {
+        font-size: 1.5rem;
+        line-height: 1;
+    }
+
+    .lineup-full {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-weight: 650;
+        color: var(--ink);
+    }
+
+    .lineup-full i {
+        color: var(--brand-text);
+    }
+
+    .lineup-slots {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr));
+        gap: 1rem 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .lineup-slot,
+    .lineup-player {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.375rem;
+        min-width: 0;
+    }
+
+    .lineup-player {
+        /* Sin esto, el enlace crece con el nombre y los nombres largos se pisan con la plaza de al lado */
+        max-width: 100%;
+        border-radius: var(--radius-control);
+        padding: 0.25rem;
+        color: var(--ink);
+    }
+
+    .lineup-hole {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        margin: 0.25rem;
+        border: 1.5px dashed var(--line-strong);
+        border-radius: 999px;
+        font-family: var(--font-display);
+        font-stretch: 82%;
+        font-weight: 720;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+    }
+
+    .lineup-name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 0.8125rem;
+        font-weight: 600;
+    }
+
+    .lineup-slot.is-empty .lineup-name {
+        font-weight: 500;
+        color: var(--muted);
+    }
+
+    .lineup-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin-top: 1.25rem;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .lineup-player:hover .lineup-name {
+            text-decoration: underline;
+        }
+    }
+
+    /* Convocatoria con calendario: cuándo y dónde, como la cabecera de un partido en el cartel.
+       La hoja del día (mes arriba, número grande) y, al lado, hora y lugar. Sin caja: una línea fina. */
+    .match-info {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem 1rem;
+        margin-top: 1rem;
+        padding-block: 0.875rem;
+        border-block: 1px solid var(--line);
+    }
+
+    .match-day {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 3.5rem;
+        padding-block: 0.3rem 0.35rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-control);
+        line-height: 1;
+        text-align: center;
+    }
+
+    .match-day-month {
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+    }
+
+    .match-day-number {
+        margin-top: 0.2rem;
+        font-size: 1.625rem;
+        color: var(--ink);
+    }
+
+    .match-when {
+        min-width: 0;
+        flex: 1 1 12rem;
+    }
+
+    .match-when-date {
+        font-weight: 650;
+        color: var(--ink);
+    }
+
+    .match-when-date .score {
+        font-size: 1.0625rem;
+    }
+
+    .match-place {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin-top: 0.2rem;
+        font-size: 0.9375rem;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+    }
+
+    .match-place i {
+        font-size: 0.8125rem;
+    }
+
+    /* «Ya jugado»: ficha neutra, como las de tipo, con la bandera de meta */
+    .match-played {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        min-height: 1.5rem;
+        padding: 0.125rem 0.55rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 0.375rem;
+        background: var(--sunken);
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .match-played i {
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    /* Fecha corta en la fila del Inicio («dom 24, 20:00»): texto con icono, cifras tabulares */
+    .match-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink);
+        white-space: nowrap;
+    }
+
+    .match-date i {
+        font-size: 0.75rem;
+        color: var(--muted);
+    }
+
+    .match-date.is-played {
+        color: var(--muted);
+        font-weight: 500;
+    }
+
+    /* Encuesta del post: sin caja, con línea arriba como la convocatoria. Opciones como filas
+       pulsables de 44 px con un radio propio; resultados con una barra que se llena (scaleX). */
+    .poll {
+        margin-top: 2rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .poll-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1rem;
+    }
+
+    .poll-status {
+        font-size: 0.875rem;
+    }
+
+    .poll-options {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .poll-option {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.875rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-control);
+        background-color: var(--surface);
+        color: var(--ink);
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            border-color 150ms var(--ease-out-strong),
+            background-color 150ms var(--ease-out-strong);
+    }
+
+    .poll-option:has(.poll-radio:checked) {
+        border-color: var(--ink);
+        background-color: var(--sunken);
+    }
+
+    .poll-option:has(.poll-radio:focus-visible) {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    .poll-option:has(.poll-radio:disabled) {
+        cursor: not-allowed;
+        opacity: 0.7;
+    }
+
+    .poll-option-text {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    /* Radio propio: un círculo con borde que se rellena de tinta (el de visitantes es solo dibujo) */
+    .poll-radio,
+    .poll-radio-mark {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 1.5px solid var(--line-strong);
+        border-radius: 999px;
+        background-color: var(--surface);
+    }
+
+    .poll-radio {
+        appearance: none;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        cursor: inherit;
+    }
+
+    .poll-radio::before {
+        content: '';
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 999px;
+        background-color: var(--ink);
+        transform: scale(0);
+        transition: transform 150ms var(--ease-out-strong);
+    }
+
+    .poll-radio:checked {
+        border-color: var(--ink);
+    }
+
+    .poll-radio:checked::before {
+        transform: scale(1);
+    }
+
+    .poll-radio:focus {
+        outline: none;
+        box-shadow: none;
+    }
+
+    .poll-mine {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-inline-start: 0.4rem;
+        font-size: 0.75rem;
+        font-weight: 650;
+        color: var(--brand-text);
+        white-space: nowrap;
+    }
+
+    .poll-mine i {
+        font-size: 0.6875rem;
+    }
+
+    .poll-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1rem;
+        margin-top: 1rem;
+    }
+
+    .poll-note {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .poll-results {
+        display: grid;
+        gap: 0.875rem;
+        margin-top: 1rem;
+    }
+
+    .poll-result-line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .poll-result-text {
+        min-width: 0;
+        font-weight: 600;
+        color: var(--ink);
+        overflow-wrap: anywhere;
+    }
+
+    .poll-result-figure {
+        flex-shrink: 0;
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .poll-result-figure .score {
+        font-size: 1.125rem;
+        color: var(--ink);
+    }
+
+    /* Barra: carril hundido y relleno en tinta suave; la opción en cabeza, en tinta plena. El ancho
+       es un scaleX (no anima el layout); --poll-share va de 0 a 1 */
+    .poll-bar {
+        position: relative;
+        height: 0.5rem;
+        margin-top: 0.375rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background-color: var(--sunken);
+    }
+
+    .poll-fill {
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: color-mix(in oklab, var(--ink) 35%, transparent);
+        transform: scaleX(var(--poll-share, 0));
+        transform-origin: left center;
+    }
+
+    .poll-result.is-leading .poll-fill {
+        background-color: var(--ink);
+    }
+
+    .poll-total {
+        font-size: 0.875rem;
+        color: var(--muted);
+    }
+
+    .poll-total .score {
+        font-size: 1.125rem;
+    }
+
+    /* Formulario: «Añadir encuesta» y sus opciones */
+    .poll-toggle {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        min-height: 2.75rem;
+        padding-block: 0.25rem;
+        cursor: pointer;
+    }
+
+    .poll-toggle input {
+        margin-top: 0.2rem;
+        width: 1.125rem;
+        height: 1.125rem;
+        border-radius: 0.3rem;
+    }
+
+    .poll-toggle-text i {
+        color: var(--muted);
+        margin-inline-end: 0.2rem;
+    }
+
+    .poll-editor-body {
+        margin-top: 0.75rem;
+        padding-inline-start: 1.875rem;
+    }
+
+    .poll-editor-options {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .poll-editor-option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .poll-editor-number {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 1.75rem;
+        font-family: var(--font-display);
+        font-stretch: 82%;
+        font-weight: 720;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+    }
+
+    .poll-editor-error {
+        margin-top: 0.25rem;
+        padding-inline-start: 2.25rem;
+    }
+
+    @media (max-width: 639px) {
+        .poll-editor-body {
+            padding-inline-start: 0;
+        }
+    }
+
+    /* Temporadas: el selector «Temporada / Histórico» son enlaces (cada vista tiene su URL) con la
+       misma pastilla que .segmented; la marca la página actual (aria-current) */
+    .segmented-links:has(> :nth-child(2)[aria-current='page']) { --seg-index: 1; }
+
+    /* .segmented esconde la pastilla si ningún botón tiene aria-pressed: aquí manda aria-current */
+    .segmented.segmented-links:has(> [aria-current='page'])::before { opacity: 1; }
+
+    .segmented-links a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding: 0.25rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 650;
+        color: var(--muted);
+        white-space: nowrap;
+        transition: color 150ms ease;
+    }
+
+    .segmented-links a i {
+        font-size: 0.8125rem;
+    }
+
+    @media (min-width: 40rem) {
+        .segmented-links a {
+            min-height: 2.125rem;
+        }
+    }
+
+    .segmented-links a[aria-current='page'] {
+        color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .segmented-links a:hover {
+            color: var(--ink);
+        }
+    }
+
+    /* Nombre de la temporada en curso y su cuenta atrás */
+    .season-clock {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1rem;
+    }
+
+    .season-countdown {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        font-size: 0.9375rem;
+        color: var(--muted);
+    }
+
+    .season-countdown .score {
+        font-size: 1.25rem;
+    }
+
+    /* Trofeo: copa en el color de su metal (solo el icono; el fondo sigue neutro) */
+    .trophy {
+        display: inline-grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        vertical-align: middle;
+        color: var(--trophy-gold);
+    }
+
+    .trophy.is-sm { width: 1.25rem; height: 1.25rem; font-size: 0.8125rem; }
+
+    .trophy.is-lg {
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-control);
+        background-color: var(--sunken);
+        font-size: 1.25rem;
+    }
+
+    .trophy-oro { color: var(--trophy-gold); }
+    .trophy-plata { color: var(--trophy-silver); }
+    .trophy-bronce { color: var(--trophy-bronze); }
+
+    /* Icono del aviso de trofeo en la campana: ficha suave del color del metal */
+    .trophy-tile.trophy-oro { background-color: color-mix(in oklab, var(--trophy-gold) 16%, var(--surface)); }
+    .trophy-tile.trophy-plata { background-color: color-mix(in oklab, var(--trophy-silver) 18%, var(--surface)); }
+    .trophy-tile.trophy-bronce { background-color: color-mix(in oklab, var(--trophy-bronze) 16%, var(--surface)); }
+
+    /* Perfil: lista de trofeos con filete lateral en el color del metal */
+    .trophy-list {
+        display: grid;
+        gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+        .trophy-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem 1rem;
+        }
+    }
+
+    .trophy-item {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        min-width: 0;
+        padding: 0.75rem 0.875rem;
+        border: 1px solid var(--line);
+        border-inline-start: 3px solid var(--line-strong);
+        border-radius: var(--radius-control);
+        background-color: var(--surface);
+        transition: border-color 150ms ease;
+    }
+
+    .trophy-item[data-trophy='oro'] {
+        border-inline-start-color: var(--trophy-gold);
+    }
+
+    .trophy-item[data-trophy='plata'] {
+        border-inline-start-color: var(--trophy-silver);
+    }
+
+    .trophy-item[data-trophy='bronce'] {
+        border-inline-start-color: var(--trophy-bronze);
+    }
+
+    .trophy-season {
+        text-wrap: pretty;
+    }
+
+    .trophy-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        transition: text-decoration-color 150ms ease;
+    }
+
+    @media (min-width: 40rem) {
+        .trophy-link {
+            min-height: 0;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .trophy-item:hover {
+            border-top-color: var(--line-strong);
+            border-right-color: var(--line-strong);
+            border-bottom-color: var(--line-strong);
+        }
+
+        .trophy-link:hover {
+            text-decoration-color: currentColor;
+        }
+    }
+
+    /* Archivo de temporadas: filas con línea, sin caja */
+    .season-row {
+        display: grid;
+        gap: 0.5rem;
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    @media (min-width: 640px) {
+        .season-row {
+            padding-inline: 0;
+        }
+    }
+
+    .season-row-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+
+    .season-row-podium {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+
+    .season-row-podium li {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-width: 0;
+    }
+
+    /* Nombres del podio: 44 px de alto en móvil (son enlaces sueltos, no texto corrido) */
+    .season-row-podium a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+
+    @media (min-width: 640px) {
+        .season-row-podium a {
+            min-height: 0;
+        }
+    }
+
+    .season-pager {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    /* Formulario: día y hora al lado del lugar en escritorio, uno bajo otro en móvil */
+    .match-fields {
+        display: grid;
+        gap: 0.75rem 1rem;
+    }
+
+    @media (min-width: 640px) {
+        .match-fields {
+            grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        }
+    }
+
+    /* Provincia del post: un selector de ancho cómodo, no de toda la fila */
+    .post-province select {
+        max-width: 22rem;
+    }
+
+    /* Selector de tipo («¿Qué quieres publicar?») en el formulario: fichas con frase corta,
+       marcadas en tinta para que el color siga siendo exclusivo del deporte. */
+    .kind-picker {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+        gap: 0.5rem;
+    }
+
+    .kind-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.2rem;
+        min-height: 3.5rem;
+        padding: 0.625rem 0.875rem;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-control);
+        background-color: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .kind-card-head {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.875rem;
+        font-weight: 650;
+        line-height: 1.25;
+    }
+
+    .kind-card-head i {
+        font-size: 0.8125rem;
+        color: var(--muted);
+    }
+
+    .kind-card-desc {
+        font-size: 0.75rem;
+        line-height: 1.3;
+        color: var(--muted);
+    }
+
+    .kind-card:active {
+        transform: scale(0.98);
+    }
+
+    .kind-card:has(:checked) {
+        background-color: var(--ink);
+        border-color: var(--ink);
+        color: var(--canvas);
+    }
+
+    .kind-card:has(:checked) .kind-card-head i {
+        color: inherit;
+    }
+
+    .kind-card:has(:checked) .kind-card-desc {
+        color: color-mix(in oklab, var(--canvas) 82%, var(--ink));
+    }
+
+    .kind-card:has(:focus-visible) {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .kind-card:hover:not(:has(:checked)) {
+            background-color: var(--sunken);
+        }
+    }
+
+    /* Selector de deporte de «Crear post» / «Editar»: fichas-radio que pasan de línea en móvil.
+       Marcada, se rellena con el color de su deporte; el foco del teclado va en la ficha. */
+    .sport-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .sport-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding: 0.375rem 0.85rem;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background-color: var(--surface);
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease;
+    }
+
+    .sport-option i {
+        font-size: 0.8125rem;
+        color: var(--muted);
+    }
+
+    .sport-option:active {
+        transform: scale(0.97);
+    }
+
+    .sport-option:has(:checked) {
+        background-color: var(--cat-fill);
+        border-color: var(--cat-fill);
+        color: var(--cat-on);
+    }
+
+    .sport-option:has(:checked) i {
+        color: inherit;
+    }
+
+    .sport-option:has(:focus-visible) {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    @media (min-width: 40rem) {
+        .sport-option {
+            min-height: 2.25rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .sport-option:hover:not(:has(:checked)) {
+            background-color: var(--sunken);
+        }
+    }
+
+    /* Pestañas (orden y densidad de la lista): columnas iguales y una pastilla que se desliza
+       hasta la opción elegida. La posición sale de :has(), sin JavaScript. */
+    .segmented {
+        --seg-count: 2;
+        --seg-index: 0;
+        position: relative;
+        display: inline-grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        padding: 0.25rem;
+        border-radius: 999px;
+        background-color: var(--sunken);
+        border: 1px solid var(--line);
+    }
+
+    .segmented::before {
+        content: '';
+        position: absolute;
+        inset-block: 0.25rem;
+        left: 0.25rem;
+        width: calc((100% - 0.5rem) / var(--seg-count));
+        border-radius: 999px;
+        background-color: var(--surface);
+        box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.14), 0 2px 6px -2px hsl(var(--shadow-color) / 0.12);
+        transform: translateX(calc(100% * var(--seg-index)));
+        transition: transform 240ms var(--ease-out-strong);
+    }
+
+    .segmented:has(> :nth-child(2)[aria-pressed='true']) { --seg-index: 1; }
+    /* Sin ninguna elegida (antes de que Alpine arranque) no hay pastilla */
+    .segmented:not(:has(> [aria-pressed='true']))::before { opacity: 0; }
+
+    .segmented button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        min-height: 2.75rem;
+        padding: 0.25rem 0.95rem;
+        border-radius: 999px;
+        font-size: 0.875rem;
+        font-weight: 650;
+        color: var(--muted);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 150ms ease;
+    }
+
+    @media (min-width: 40rem) {
+        .segmented button {
+            min-height: 2.125rem;
+        }
+    }
+
+    .segmented button[aria-pressed='true'] {
+        color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .segmented button:hover {
+            color: var(--ink);
+        }
+    }
+
+    /* Variante de solo iconos (densidad de la lista): misma altura discreta que las etiquetas de Jornada */
+    .segmented-icons {
+        padding: 0.1875rem;
+    }
+
+    .segmented-icons::before {
+        inset-block: 0.1875rem;
+        left: 0.1875rem;
+        width: calc((100% - 0.375rem) / var(--seg-count));
+    }
+
+    .segmented-icons button {
+        padding-inline: 0;
+        min-height: 2.75rem;
+        min-width: 2.75rem;
+    }
+
+    @media (min-width: 40rem) {
+        .segmented-icons button {
+            min-height: 1.75rem;
+            min-width: 2.125rem;
+        }
+    }
+
+    /* Variante de 3 opciones (ordenar comentarios): va después de .segmented para no tocar los de 2 */
+    .segmented.segmented-3 {
+        --seg-count: 3;
+    }
+
+    .segmented.segmented-links.segmented-3:has(> :nth-child(3)[aria-current='page']) { --seg-index: 2; }
+    .segmented.segmented-3:has(> :nth-child(3)[aria-pressed='true']) { --seg-index: 2; }
+
+    .segmented-links.segmented-3 a {
+        padding-inline: 0.65rem;
+    }
+
+    @media (min-width: 40rem) {
+        .segmented-links.segmented-3 a {
+            padding-inline: 0.95rem;
+        }
+    }
+
+    /* El marcador: la pieza del voto. Al votar se convierte en el cuadrado menta del logo */
+    .scoreboard {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.2rem;
+        position: relative;
+        width: 3.25rem;
+        min-height: 4rem;
+        padding: 0.5rem 0.25rem;
+        border-radius: var(--radius-tile);
+        border: 1px solid var(--line-strong);
+        background-color: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        text-decoration: none;
+        transition:
+            transform 140ms var(--ease-out-strong),
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease;
+    }
+
+    /* Onda menta al votar: un anillo que sale del botón y se apaga (clase .is-bursting, JS) */
+    .scoreboard::after {
+        content: '';
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        border: 2px solid var(--color-mint);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    /* «+1» que flota sobre el marcador al votar (interacciones.js, floatPlusOne) */
+    .vote-plus {
+        position: absolute;
+        left: 50%;
+        bottom: 100%;
+        z-index: 2;
+        font-family: var(--font-display);
+        font-stretch: 82%;
+        font-weight: 760;
+        font-size: 0.9375rem;
+        line-height: 1;
+        color: var(--brand-text);
+        pointer-events: none;
+        opacity: 0;
+    }
+
+    .scoreboard .scoreboard-arrow {
+        font-size: 0.95rem;
+        color: var(--muted);
+        transition:
+            transform 200ms var(--ease-out-strong),
+            color 180ms ease;
+    }
+
+    /* La cifra rueda dentro de su ventana (bumpScore en app.js) sin salirse del botón */
+    .scoreboard .scoreboard-count {
+        overflow: clip;
+        font-family: var(--font-display);
+        font-stretch: 82%;
+        font-weight: 740;
+        font-variant-numeric: tabular-nums;
+        font-size: 1.25rem;
+        line-height: 1;
+    }
+
+    .scoreboard:active:not(:disabled) {
+        transform: scale(0.95);
+    }
+
+    .scoreboard[aria-pressed='true'] {
+        background-color: var(--color-mint);
+        border-color: var(--color-mint);
+        color: var(--color-mint-ink);
+    }
+
+    .scoreboard[aria-pressed='true'] .scoreboard-arrow {
+        color: var(--color-mint-ink);
+    }
+
+    .scoreboard:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+    }
+
+    /* Variante en línea (comentarios y pie del post): la flecha y la cifra en una fila */
+    .scoreboard-inline {
+        flex-direction: row;
+        gap: 0.4rem;
+        width: auto;
+        min-height: 2.75rem;
+        min-width: 3.5rem;
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+    }
+
+    .scoreboard-wide {
+        gap: 0.3rem;
+        padding-inline: 0.55rem;
+        font-size: 0.8125rem;
+    }
+
+    @media (min-width: 40rem) {
+        .scoreboard-wide {
+            gap: 0.45rem;
+            padding-inline: 0.875rem;
+            font-size: 0.875rem;
+        }
+    }
+
+    .scoreboard-inline .scoreboard-count {
+        font-size: 1rem;
+    }
+
+    @media (min-width: 40rem) {
+        .scoreboard-inline {
+            min-height: 2.25rem;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .scoreboard:hover:not(:disabled):not([aria-pressed='true']) {
+            border-color: var(--brand);
+        }
+
+        .scoreboard:hover:not(:disabled) .scoreboard-arrow {
+            transform: translateY(-2px);
+        }
+
+        .scoreboard:hover:not(:disabled):not([aria-pressed='true']) .scoreboard-arrow {
+            color: var(--brand-text);
+        }
+    }
+
+    /* Enlace de texto de marca */
+    .link {
+        color: var(--brand-text);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: transparent;
+        transition: text-decoration-color 150ms ease;
+    }
+
+    .link:hover {
+        text-decoration-color: currentColor;
+    }
+
+    /* Avisos (tarjeta amarilla / roja / información) */
+    .notice {
+        display: flex;
+        gap: 0.75rem;
+        align-items: flex-start;
+        padding: 0.875rem 1rem;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--line);
+        background-color: var(--sunken);
+        color: var(--ink);
+        font-size: 0.9375rem;
+    }
+
+    .notice-warn {
+        background-color: var(--warn-soft);
+        border-color: var(--warn-line);
+        color: var(--warn-text);
+    }
+
+    .notice-danger {
+        background-color: var(--danger-soft);
+        border-color: transparent;
+        color: var(--danger-text);
+    }
+
+    /* Tabla de los paneles */
+    .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9375rem;
+    }
+
+    .data-table th {
+        padding: 0.65rem 1rem;
+        text-align: left;
+        font-size: 0.8125rem;
+        font-weight: 650;
+        color: var(--muted);
+        border-top: 1px solid var(--line-strong);
+        border-bottom: 1px solid var(--line-strong);
+        white-space: nowrap;
+    }
+
+    @media (min-width: 40rem) {
+        .data-table :is(th, td):first-child {
+            padding-left: 0;
+        }
+
+        .data-table :is(th, td):last-child {
+            padding-right: 0;
+        }
+    }
+
+    .data-table td {
+        padding: 0.75rem 1rem;
+        border-bottom: 1px solid var(--line);
+        vertical-align: middle;
+    }
+
+    .data-table tbody tr:last-child td {
+        border-bottom-color: var(--line-strong);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .data-table tbody tr:hover td {
+            background-color: color-mix(in oklab, var(--sunken) 55%, transparent);
+        }
+    }
+
+    /* Líneas de cal del campo (banda de la portada y páginas de error) */
+    .pitch {
+        position: relative;
+        isolation: isolate;
+        background-color: var(--color-pitch);
+        color: var(--board-ink);
+        overflow: hidden;
+    }
+
+    .pitch-lines {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        color: rgb(255 255 255 / 0.16);
+        pointer-events: none;
+    }
+
+    /* Franjas del césped recién cortado */
+    .pitch::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / 0.035) 0 7rem, transparent 7rem 14rem);
+    }
+
+    /* Sobre el césped oscuro el anillo de foco va siempre en menta clara (también en tema claro) */
+    .pitch :focus-visible {
+        outline-color: var(--color-mint);
+    }
+
+    /* Portada de visitante con líder de temporada: el campo acoge su ficha a la derecha en escritorio */
+    .pitch-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+        align-items: center;
+    }
+
+    .pitch-leader-wrap {
+        display: none;
+    }
+
+    @media (min-width: 64rem) {
+        .pitch-grid {
+            grid-template-columns: minmax(0, 1.25fr) 23.5rem;
+            gap: 2.5rem;
+        }
+
+        .pitch-leader-wrap {
+            display: block;
+            perspective: 900px;
+        }
+    }
+
+    /* Ficha estilo cromo del líder de la temporada actual (components/season-leader-card) */
+    .pitch-leader-card {
+        border: 2px solid var(--color-mint);
+        border-radius: 1.05rem;
+        padding: 1.15rem 1.25rem;
+        background-color: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 4px 12px rgb(0 0 0 / 0.24), 0 22px 38px -18px rgb(0 0 0 / 0.45);
+    }
+
+    .pitch-leader-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .pitch-leader-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--brand-text);
+    }
+
+    .pitch-leader-kicker i {
+        color: var(--trophy-gold);
+    }
+
+    .pitch-leader-days {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .pitch-leader-body {
+        padding-block: 1rem;
+    }
+
+    .pitch-leader-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        min-width: 0;
+        border-radius: var(--radius-control);
+    }
+
+    .pitch-leader-username {
+        font-size: 1.45rem;
+        color: var(--ink);
+        line-height: 1.1;
+    }
+
+    .pitch-leader-profile:hover .pitch-leader-username {
+        color: var(--brand-text);
+        text-decoration: underline;
+        text-underline-offset: 0.14em;
+    }
+
+    .pitch-leader-foot {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--line);
+    }
+
+    .pitch-leader-points {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .pitch-leader-digits {
+        font-size: 1.85rem;
+        color: var(--brand-text);
+    }
+
+    .pitch-leader-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        min-height: 2.25rem;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--brand-text);
+        white-space: nowrap;
+    }
+
+    .pitch-leader-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+    }
+
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+        .pitch-leader-card {
+            transform: rotate(1.5deg);
+            transition: transform 240ms var(--ease-out-strong);
+        }
+
+        .pitch-leader-card:hover {
+            transform: rotate(0deg) translateY(-3px);
+        }
+    }
+}
+
+/* Texto solo para lectores de pantalla que aparece al recibir el foco (saltar al contenido) */
+.skip-link {
+    position: absolute;
+    left: 0.75rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.65rem 1rem;
+    border-radius: var(--radius-control);
+    background-color: var(--brand);
+    color: var(--on-brand);
+    font-weight: 650;
+    transition: top 150ms var(--ease-out-strong);
+}
+
+.skip-link:focus {
+    top: 0.75rem;
+}
+

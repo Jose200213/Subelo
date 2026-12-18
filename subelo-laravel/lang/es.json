@@ -1,0 +1,23 @@
+{
+    "Whoops! Something went wrong.": "¡Vaya! Algo ha salido mal.",
+    "The provided password does not match your current password.": "La contraseña no coincide con tu contraseña actual.",
+    "This password does not match our records.": "Esta contraseña no coincide con nuestros registros.",
+    "The provided two factor authentication code was invalid.": "El código de autenticación en dos pasos no es válido.",
+    "The provided two factor recovery code was invalid.": "El código de recuperación no es válido.",
+    "The password is incorrect.": "La contraseña es incorrecta.",
+    "Showing": "Mostrando",
+    "to": "a",
+    "of": "de",
+    "results": "resultados",
+    "Previous": "Anterior",
+    "Next": "Siguiente",
+    "Pagination Navigation": "Navegación de páginas",
+    "Go to page :page": "Ir a la página :page",
+    "Too Many Requests": "Demasiadas peticiones",
+    "Forbidden": "Acceso denegado",
+    "Not Found": "Página no encontrada",
+    "Server Error": "Error del servidor",
+    "Unauthorized": "No autorizado",
+    "Page Expired": "Página caducada",
+    "Service Unavailable": "Servicio no disponible"
+}

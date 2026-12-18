@@ -1,0 +1,107 @@
+<x-form-section submit="updateProfileInformation">
+    <x-slot name="title">
+        {{ __('Información del perfil') }}
+    </x-slot>
+
+    <x-slot name="description">
+        {{ __('Actualiza la información de tu perfil y la dirección de correo electrónico.') }}
+    </x-slot>
+
+    <x-slot name="form">
+        <!-- Foto de perfil -->
+        @if (Laravel\Jetstream\Jetstream::managesProfilePhotos())
+            <div x-data="{ photoName: null, photoPreview: null }" class="col-span-6 sm:col-span-4">
+                <!-- Input para subir foto -->
+                <input type="file" id="photo" class="hidden" aria-label="{{ __('Foto') }}" wire:model.live="photo" x-ref="photo"
+                    x-on:change="
+                        photoName = $refs.photo.files[0].name;
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            photoPreview = e.target.result;
+                        };
+                        reader.readAsDataURL($refs.photo.files[0]);
+                    " />
+
+                <x-label for="photo" value="{{ __('Foto') }}" />
+
+                <!-- Foto actual -->
+                <div class="mt-2" x-show="! photoPreview">
+                    <img src="{{ $this->user->profile_photo_url }}" alt="{{ $this->user->username }}"
+                        class="rounded-full size-20 object-cover">
+                </div>
+
+                <!-- Previsualización de nueva foto -->
+                <div class="mt-2" x-show="photoPreview" style="display: none;">
+                    <span class="block rounded-full size-20 bg-cover bg-no-repeat bg-center"
+                        x-bind:style="'background-image: url(\'' + photoPreview + '\');'">
+                    </span>
+                </div>
+
+                <x-secondary-button class="mt-2 me-2" type="button" x-on:click.prevent="$refs.photo.click()">
+                    {{ __('Seleccionar nueva foto') }}
+                </x-secondary-button>
+
+                @if ($this->user->profile_photo_path)
+                    <x-secondary-button type="button" class="mt-2" wire:click="deleteProfilePhoto">
+                        {{ __('Eliminar foto') }}
+                    </x-secondary-button>
+                @endif
+
+                <x-input-error for="photo" class="mt-2" />
+            </div>
+        @endif
+
+        <!-- Nombre -->
+        <div class="col-span-6 sm:col-span-4">
+            <x-label for="name" value="{{ __('Nombre') }}" />
+            <x-input id="name" type="text" class="mt-1 block w-full" wire:model="state.name" required
+                autocomplete="name" />
+            <x-input-error for="name" class="mt-2" />
+        </div>
+
+        <!-- Nombre de usuario -->
+        <div class="col-span-6 sm:col-span-4">
+            <x-label for="username" value="{{ __('Nombre de usuario') }}" />
+            <x-input id="username" type="text" class="mt-1 block w-full" wire:model="state.username" required
+                autocomplete="nickname" />
+            <x-input-error for="username" class="mt-2" />
+        </div>
+
+        <!-- Correo electrónico -->
+        <div class="col-span-6 sm:col-span-4">
+            <x-label for="email" value="{{ __('Correo electrónico') }}" />
+            <x-input id="email" type="email" class="mt-1 block w-full" wire:model="state.email" required
+                autocomplete="username" />
+            <x-input-error for="email" class="mt-2" />
+
+            @if (Laravel\Fortify\Features::enabled(Laravel\Fortify\Features::emailVerification()) &&
+                    !$this->user->hasVerifiedEmail())
+                <p class="text-sm mt-2">
+                    {{ __('Tu dirección de correo electrónico no está verificada.') }}
+
+                    <button type="button"
+                        class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-brand"
+                        wire:click.prevent="sendEmailVerification">
+                        {{ __('Haz clic aquí para reenviar el correo de verificación.') }}
+                    </button>
+                </p>
+
+                @if ($this->verificationLinkSent)
+                    <p class="mt-2 font-medium text-sm text-brand-text">
+                        {{ __('Se ha enviado un nuevo enlace de verificación a tu dirección de correo electrónico.') }}
+                    </p>
+                @endif
+            @endif
+        </div>
+    </x-slot>
+
+    <x-slot name="actions">
+        <x-action-message class="me-3" on="saved">
+            {{ __('Guardado.') }}
+        </x-action-message>
+
+        <x-button wire:loading.attr="disabled" wire:target="photo">
+            {{ __('Guardar') }}
+        </x-button>
+    </x-slot>
+</x-form-section>

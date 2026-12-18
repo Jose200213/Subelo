@@ -1,0 +1,115 @@
+/* Movimiento reducido: se conservan los fundidos, se quitan los desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+    .btn,
+    .icon-btn,
+    .bookmark-btn,
+    .presence-btn,
+    .follow-btn,
+    .scoreboard,
+    .filter-chip,
+    .filter-trigger,
+    .sport-option,
+    .kind-card,
+    .scoreboard .scoreboard-arrow,
+    .theme-toggle .theme-icon {
+        transition-property: background-color, border-color, color, opacity !important;
+        transform: none !important;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none !important;
+    }
+
+    /* Piezas con transiciones de movimiento: cambian de golpe sin alterar su posición */
+    .segmented::before,
+    .nav-link::after,
+    .row-title a,
+    .row-cover img,
+    .toast,
+    .tabbar-item i,
+    .search-trigger,
+    .feed-tab::after,
+    .player-card-medal,
+    .cromo-flipper,
+    .heatmap-grid .heat {
+        transition-duration: 0.01ms !important;
+    }
+
+    .player-card-sheen,
+    .cromo-sheen,
+    .cromo-flash,
+    .cromo-shockwave,
+    .peel-corner {
+        display: none !important;
+    }
+
+    .sticker-card.is-waiting,
+    .trophy-sticker.is-waiting {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* Entradas de página y perfil: fuera del todo (ni retraso ni desplazamiento) */
+    .standings[data-entering] > .post-row,
+    .level-progress-fill,
+    .medal .medal-icon,
+    .auth-enter,
+    .acceso-hueco,
+    .acceso-cromo-volteo,
+    .acceso-cromo-alza,
+    .player-card,
+    .player-card-rating,
+    .player-card-avatar,
+    .player-card-identity,
+    .player-card-badges > li,
+    .player-card .follow-bar,
+    .player-card-stats > div,
+    .player-card-medal,
+    .cromo-reveal-rig,
+    .cromo-lift,
+    .cromo-flipper,
+    .sticker-card,
+    .trophy-sticker,
+    .best-play-sticker,
+    .book-page.is-shaking,
+    .level-step.is-reached::before,
+    .level-step.is-reached .level-step-icon,
+    .level-step.is-current .level-step-icon,
+    .level-step.is-current .level-step-icon::after,
+    .trophy-item,
+    .trophy-item .trophy,
+    .heatmap-months,
+    .heatmap-grid .heat,
+    .empty-mark,
+    .bot-svg .bot-personaje,
+    .bot-svg .bot-sombra,
+    .bot-svg .bot-parpadeo,
+    .bot-svg .bot-antena,
+    .bot-svg .bot-silbato,
+    .bot-svg .bot-cabeza,
+    .bot-svg .bot-gorra,
+    .bot-svg .bot-pupilas,
+    .bot-svg .bot-boca-hablando,
+    .bot-svg .bot-brazo-saludo,
+    .bot-svg .bot-chispas,
+    .bot-svg .bot-pensar-dots circle,
+    .bot-fab,
+    .bot-head-avatar,
+    .bot-pum-aro,
+    .bot-stagger {
+        animation: none !important;
+    }
+
+    .bot-saludo {
+        display: none !important;
+    }
+}

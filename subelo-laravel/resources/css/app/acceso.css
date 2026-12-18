@@ -1,0 +1,865 @@
+/* ── Acceso: formulario + página del álbum ─────────────────────────────────
+   Login y registro: a la izquierda el formulario; a la derecha una página del álbum con tu
+   hueco (fija en los dos temas, como el césped). Tu cromo es el protagonista: en el registro
+   ocupa cuatro huecos y se escribe en vivo; en el login espera boca abajo con la «S!».
+   Vistas: components/authentication-card + components/acceso/album; JS: resources/js/acceso.js */
+@layer components {
+    .acceso {
+        display: grid;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .acceso-col {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .acceso-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 1rem clamp(1rem, 4vw, 3.5rem) 0;
+    }
+
+    .acceso-logo {
+        display: inline-flex;
+        border-radius: var(--radius-control);
+    }
+
+    .acceso-head-acciones {
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+    .acceso-volver {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 2.75rem;
+        padding-inline: 0.75rem;
+        border-radius: var(--radius-control);
+        color: var(--muted);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .acceso-volver:hover {
+        color: var(--ink);
+        background-color: var(--sunken);
+    }
+
+    .acceso-main {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem clamp(1rem, 4vw, 3.5rem) 2.5rem;
+    }
+
+    .acceso-main:focus {
+        outline: none;
+    }
+
+    .acceso-form-wrap {
+        width: 100%;
+        max-width: 27rem;
+    }
+
+    /* Pestañas: dos enlaces a páginas reales; la marca blanca señala la actual */
+    .acceso-tabs {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 1.75rem;
+        padding: 0.25rem;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+        background-color: var(--sunken);
+    }
+
+    .acceso-tabs-marca {
+        position: absolute;
+        inset-block: 0.25rem;
+        left: 0.25rem;
+        width: calc(50% - 0.25rem);
+        border: 1px solid var(--line-strong);
+        border-radius: 0.5625rem;
+        background-color: var(--surface);
+        box-shadow: 0 1px 2px hsl(var(--shadow-color) / 0.08);
+    }
+
+    .acceso-tabs[data-actual='register'] .acceso-tabs-marca {
+        transform: translateX(100%);
+    }
+
+    .acceso-tab {
+        position: relative;
+        display: grid;
+        place-items: center;
+        min-height: 2.75rem;
+        border-radius: 0.5625rem;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: color 150ms ease;
+    }
+
+    .acceso-tab[aria-current='page'] {
+        color: var(--ink);
+    }
+
+    .acceso-tab:not([aria-current]):hover {
+        color: var(--ink);
+    }
+
+    .acceso-titulo {
+        color: var(--ink);
+        font-size: clamp(2.5rem, 1.6rem + 2.4vw, 3.5rem);
+        line-height: 0.95;
+    }
+
+    .acceso-intro {
+        margin-top: 0.75rem;
+        color: var(--muted);
+    }
+
+    .acceso-cuerpo {
+        margin-top: 1.5rem;
+    }
+
+    /* Formulario: campos en columna y, con sitio, de dos en dos (nombre y usuario, contraseñas) */
+    .acceso-form {
+        display: grid;
+        gap: 1.125rem;
+    }
+
+    .acceso-fila {
+        display: grid;
+        gap: 1.125rem;
+    }
+
+    @media (min-width: 30rem) {
+        .acceso-fila {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 1.125rem 0.875rem;
+        }
+
+        .acceso-fila > .acceso-error-fila {
+            grid-column: 1 / -1;
+            margin-top: -0.75rem;
+        }
+    }
+
+    .acceso-campo {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .acceso-campo-cabeza {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+    }
+
+    .acceso-ayuda {
+        margin-top: 0.3125rem;
+        color: var(--muted);
+        font-size: 0.8125rem;
+        line-height: 1.35;
+        transition: color 150ms ease;
+    }
+
+    /* El usuario lleva caracteres que no valen: la ayuda se pone en rojo (lo decide acceso.js) */
+    .acceso-ayuda[data-estado='mal'] {
+        color: var(--danger-text);
+    }
+
+    .acceso-error {
+        margin-top: 0.3125rem;
+    }
+
+    .acceso-recordar,
+    .acceso-condiciones {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: fit-content;
+        min-height: 2.75rem;
+        color: var(--ink);
+        font-size: 0.9375rem;
+        cursor: pointer;
+    }
+
+    .acceso-recordar {
+        margin-block: -0.375rem;
+    }
+
+    .acceso-condiciones {
+        align-items: flex-start;
+        min-height: 0;
+    }
+
+    .acceso-enviar {
+        width: 100%;
+        min-height: 3rem;
+        font-size: 1rem;
+    }
+
+    .acceso-spinner {
+        display: none;
+        width: 1.125rem;
+        height: 1.125rem;
+        border: 2px solid currentColor;
+        border-right-color: transparent;
+        border-radius: 50%;
+    }
+
+    .acceso-enviar[aria-busy='true'] {
+        cursor: progress;
+    }
+
+    .acceso-enviar[aria-busy='true'] .acceso-spinner {
+        display: block;
+    }
+
+    .acceso-cambio {
+        margin-top: 1.25rem;
+        color: var(--muted);
+        font-size: 0.9375rem;
+        text-align: center;
+    }
+
+    /* ── La página del álbum ── */
+    .acceso-album-col {
+        display: none;
+    }
+
+    .acceso-album {
+        /* Papel de los cromos: fijo en los dos temas (de noche, un punto menos blanco) */
+        --papel: #ffffff;
+        --papel-tinta: #0e1f18;
+        --papel-suave: #56685e;
+        --papel-banda: #ecf1ec;
+        --papel-sombra: 0 1px 0 rgb(0 0 0 / 0.22), 0 10px 18px -12px rgb(0 0 0 / 0.75);
+
+        position: sticky;
+        top: 1rem;
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 2rem);
+        height: calc(100dvh - 2rem);
+        min-height: 34rem;
+        overflow: hidden;
+        isolation: isolate;
+        border-radius: 1.375rem;
+        background-color: var(--color-pitch);
+        color: var(--board-ink);
+    }
+
+    .dark .acceso-album {
+        --papel: #e9eeeb;
+    }
+
+    /* Marca de agua: una tesela de 72 px que se desplaza justo una tesela (sin saltos) */
+    .acceso-papel {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: -1;
+        width: calc(100% + 72px);
+        height: calc(100% + 72px);
+        color: rgb(242 251 246 / 0.055);
+        fill: currentColor;
+        pointer-events: none;
+    }
+
+    .acceso-album-temporada {
+        padding: 1.5rem 1.75rem 0;
+        font-family: var(--font-display);
+        font-size: 0.9375rem;
+        font-stretch: 112%;
+        font-weight: 700;
+    }
+
+    .acceso-album-escena {
+        position: relative;
+        flex: 1;
+        min-height: 0;
+        container-type: size;
+    }
+
+    /* Rejilla de 4 filas de huecos 3:4 que cabe entera en la escena (ni se corta ni se deforma):
+       tu cromo ocupa 2 × 2 en el centro. Si la escena es ancha, 6 columnas en vez de 4 */
+    .acceso-album-rejilla {
+        --cols: 4;
+        --hueco: min(
+            calc((100cqh - 2.5rem - 2.625rem) * 3 / 16),
+            calc((100cqw - 3.5rem - (var(--cols) - 1) * 0.875rem) / var(--cols)),
+            8.75rem
+        );
+
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(var(--cols), var(--hueco));
+        grid-template-rows: repeat(4, calc(var(--hueco) * 4 / 3));
+        gap: 0.875rem;
+        place-content: center;
+    }
+
+    .acceso-hueco {
+        grid-column: var(--c4);
+        grid-row: var(--f);
+        position: relative;
+        border-radius: 0.625rem;
+        container-type: inline-size;
+    }
+
+    /* Columnas de los lados: solo en la rejilla ancha */
+    .acceso-hueco[data-ancho] {
+        display: none;
+    }
+
+    @container (min-aspect-ratio: 6 / 5) {
+        .acceso-album-rejilla {
+            --cols: 6;
+        }
+
+        .acceso-hueco {
+            grid-column: var(--c6);
+        }
+
+        .acceso-hueco[data-ancho] {
+            display: block;
+        }
+
+        .acceso-hueco-vacio[data-ancho] {
+            display: grid;
+        }
+
+        .acceso-album-rejilla > .acceso-hueco-tuyo {
+            grid-column: 3 / span 2;
+        }
+    }
+
+    .acceso-hueco-vacio {
+        display: grid;
+        place-items: center;
+        border: 1.5px dashed rgb(242 251 246 / 0.2);
+    }
+
+    .acceso-hueco-vacio svg {
+        width: 36%;
+        fill: rgb(242 251 246 / 0.16);
+    }
+
+    /* Cromos de los demás (ficticios). `translate` lo mueve el ratón (--px/--py, en acceso.js) */
+    .acceso-mini {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+        border-radius: 0.625rem;
+        background-color: var(--papel);
+        color: var(--papel-tinta);
+        box-shadow: var(--papel-sombra);
+        rotate: var(--r, 0deg);
+        translate: calc(var(--px, 0) * var(--z, 6) * 1px) calc(var(--py, 0) * var(--z, 6) * 1px);
+    }
+
+    .acceso-mini-banda {
+        padding: 5cqi 7cqi;
+        background-color: var(--papel-banda);
+        color: #35453d;
+        font-size: max(0.5625rem, 7.6cqi);
+        font-weight: 700;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .acceso-mini-retrato {
+        display: grid;
+        place-items: center;
+        min-height: 0;
+    }
+
+    .acceso-mini-inicial {
+        display: grid;
+        place-items: center;
+        width: 50%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background-color: var(--cat-fill);
+        color: var(--cat-on);
+        font-family: var(--font-display);
+        font-size: 25cqi;
+        font-stretch: 78%;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .acceso-mini-pie {
+        display: grid;
+        gap: 1px;
+        min-width: 0;
+        padding: 0 7cqi 7cqi;
+    }
+
+    .acceso-mini-nombre {
+        overflow: hidden;
+        font-family: var(--font-display);
+        font-size: max(0.6875rem, 12.5cqi);
+        font-stretch: 80%;
+        font-weight: 750;
+        line-height: 1.1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .acceso-mini-deporte {
+        color: var(--papel-suave);
+        font-size: max(0.5625rem, 8cqi);
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    /* Los cinco niveles, planos: banda y marco */
+    .acceso-mini[data-nivel='suplente'] .acceso-mini-banda { background-color: #dcf5e8; color: #04684c; }
+    .acceso-mini[data-nivel='titular'] .acceso-mini-banda { background-color: #047857; color: #ffffff; }
+    .acceso-mini[data-nivel='crack'] .acceso-mini-banda { background-color: #0e1f18; color: #5ee9b5; }
+    .acceso-mini[data-nivel='crack'] { box-shadow: inset 0 0 0 2px #0e1f18, var(--papel-sombra); }
+    .acceso-mini[data-nivel='leyenda'] .acceso-mini-banda { background-color: #f2c94c; color: #3a2a00; }
+    .acceso-mini[data-nivel='leyenda'] { box-shadow: inset 0 0 0 2px #a37800, var(--papel-sombra); }
+
+    /* En el registro los demás pasan a segundo plano: el protagonista es tu cromo */
+    .acceso-album[data-modo='register'] .acceso-mini {
+        opacity: 0.68;
+    }
+
+    /* ── Tu hueco y tu cromo ── */
+    .acceso-hueco-tuyo {
+        grid-column: 2 / span 2;
+        grid-row: 2 / span 2;
+        border-radius: 0.875rem;
+        outline: 2px dashed rgb(94 233 181 / 0.6);
+        outline-offset: 0.375rem;
+    }
+
+    /* Capas: perspectiva › giro con el ratón › alzado (estado del formulario) › volteo › caras */
+    .acceso-cromo {
+        position: absolute;
+        inset: 0;
+        perspective: 1000px;
+    }
+
+    .acceso-cromo-giro,
+    .acceso-cromo-alza,
+    .acceso-cromo-volteo {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+    }
+
+    .acceso-cromo-giro {
+        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    }
+
+    .acceso-hueco-tuyo[data-cara='dorso'] .acceso-cromo-volteo {
+        transform: rotateY(180deg);
+    }
+
+    .acceso-cromo-cara {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 0.875rem;
+        container-type: inline-size;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .acceso-cromo-frente {
+        display: grid;
+        grid-template-rows: auto 1fr auto auto;
+        background-color: var(--papel);
+        color: var(--papel-tinta);
+        box-shadow: 0 0 0 3px var(--color-mint), 0 2px 0 rgb(0 0 0 / 0.25), 0 24px 40px -20px rgb(0 0 0 / 0.8);
+    }
+
+    .acceso-cromo-banda {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 4cqi 6cqi;
+        background-color: var(--papel-banda);
+        color: #35453d;
+        font-size: max(0.6875rem, 5.6cqi);
+        font-weight: 700;
+        line-height: 1.1;
+        white-space: nowrap;
+    }
+
+    .acceso-cromo-banda i {
+        margin-right: 0.4em;
+    }
+
+    .acceso-cromo-edicion {
+        font-family: var(--font-display);
+        font-stretch: 112%;
+        font-variant-numeric: tabular-nums;
+        opacity: 0.8;
+    }
+
+    /* Cromo pequeño (tira del móvil): la banda solo lleva el nivel */
+    @container (max-width: 10rem) {
+        .acceso-cromo-edicion {
+            display: none;
+        }
+    }
+
+    .acceso-cromo-retrato {
+        display: grid;
+        place-items: center;
+        min-height: 0;
+    }
+
+    .acceso-cromo-inicial {
+        display: grid;
+        place-items: center;
+        width: 44%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+        font-family: var(--font-display);
+        font-size: 24cqi;
+        font-stretch: 78%;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    .acceso-cromo-pie {
+        display: grid;
+        gap: 1.5cqi;
+        min-width: 0;
+        padding: 0 6cqi 4cqi;
+    }
+
+    /* El nombre de usuario encoge según su largo (--largo, en caracteres) para leerse entero */
+    .acceso-cromo-nombre {
+        overflow: hidden;
+        font-family: var(--font-display);
+        font-size: max(0.75rem, min(12.5cqi, calc(170cqi / max(var(--largo, 8), 8))));
+        font-stretch: 78%;
+        font-weight: 760;
+        line-height: 1.05;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .acceso-cromo-nombre.is-vacio {
+        color: var(--papel-suave);
+        font-weight: 600;
+    }
+
+    .acceso-cromo-puntos {
+        color: var(--papel-suave);
+        font-size: max(0.6875rem, 5.6cqi);
+        font-weight: 600;
+    }
+
+    .acceso-cromo-puntos .score {
+        color: var(--papel-tinta);
+    }
+
+    /* Cinco tramos, uno por campo del registro: se llenan al escribir bien cada uno */
+    .acceso-cromo-progreso {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 1.6cqi;
+        padding: 0 6cqi 6cqi;
+    }
+
+    .acceso-cromo-progreso li {
+        position: relative;
+        height: max(3px, 1.6cqi);
+        overflow: hidden;
+        border-radius: 99px;
+        background-color: rgb(14 31 24 / 0.12);
+    }
+
+    .acceso-cromo-progreso li::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: #047857;
+        transform: scaleX(0);
+        transform-origin: left;
+    }
+
+    .acceso-cromo-progreso li.is-ok::after {
+        transform: none;
+    }
+
+    /* La cara de «¡Dentro!» del login (sale al darle la vuelta al entrar) */
+    .acceso-cromo-dentro .acceso-cromo-banda {
+        background-color: #047857;
+        color: #ffffff;
+    }
+
+    .acceso-cromo-dentro .acceso-cromo-inicial {
+        font-size: 18cqi;
+    }
+
+    /* Reverso: la «S!» de la marca sobre menta */
+    .acceso-cromo-dorso {
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+        box-shadow: 0 2px 0 rgb(0 0 0 / 0.25), 0 24px 40px -20px rgb(0 0 0 / 0.8);
+        transform: rotateY(180deg);
+    }
+
+    .acceso-cromo-dorso::after {
+        content: '';
+        position: absolute;
+        inset: 4.5cqi;
+        border: 1.5px solid rgb(0 44 34 / 0.35);
+        border-radius: 0.5rem;
+    }
+
+    .acceso-cromo-trama {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        fill: rgb(0 44 34 / 0.1);
+    }
+
+    .acceso-cromo-marca {
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        width: 54%;
+        fill: var(--color-mint-ink);
+        translate: -50% -50%;
+    }
+
+    .acceso-cromo-palabra {
+        position: absolute;
+        inset-inline: 0;
+        bottom: 11%;
+        font-family: var(--font-display);
+        font-size: max(0.75rem, 7cqi);
+        font-stretch: 112%;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    /* Sello de «listo»: sale cuando el registro está completo */
+    .acceso-sello {
+        position: absolute;
+        right: -0.875rem;
+        bottom: -0.875rem;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 3px solid var(--color-pitch);
+        border-radius: 50%;
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+        font-size: 1.125rem;
+        opacity: 0;
+        transform: scale(0.4) rotate(-25deg);
+    }
+
+    .acceso-hueco-tuyo[data-listo] .acceso-sello {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* Con JavaScript, el cromo del registro se sostiene en el aire hasta que el formulario está
+       completo; entonces se pega en su hueco. El del login asoma una esquina, listo para girarse */
+    .acceso-album[data-modo='register'] .acceso-hueco-tuyo[data-vivo]:not([data-listo]) .acceso-cromo-alza {
+        transform: translateY(-0.625rem) rotate(-1.5deg);
+    }
+
+    .acceso-album[data-modo='login'] .acceso-hueco-tuyo[data-vivo][data-listo]:not([data-enviando]) .acceso-cromo-alza {
+        transform: translateY(-0.5rem) rotateY(-16deg) rotate(-1deg);
+    }
+
+    /* Con el registro completo, la frase cambia (se ve una de las dos) */
+    .acceso-album-frase-listo,
+    .acceso-album[data-modo='register']:has([data-listo]) .acceso-album-frase-base {
+        display: none;
+    }
+
+    .acceso-album[data-modo='register']:has([data-listo]) .acceso-album-frase-listo {
+        display: inline;
+    }
+
+    .acceso-album-frase {
+        padding: 0 1.75rem 1.5rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.625rem);
+        font-stretch: 88%;
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    /* Escritorio: dos columnas, el álbum a la derecha y siempre a la vista */
+    @media (min-width: 60rem) {
+        .acceso {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        }
+
+        .acceso-album-col {
+            display: block;
+            padding: 1rem 1rem 1rem 0;
+        }
+    }
+
+    /* Pantallas bajas (1280 × 720): el registro cabe entero sin desplazarse */
+    @media (min-width: 60rem) and (max-height: 50rem) {
+        .acceso-head {
+            padding-top: 0.75rem;
+        }
+
+        .acceso-main {
+            padding-block: 0.75rem 1.25rem;
+        }
+
+        .acceso-tabs {
+            margin-bottom: 1.25rem;
+        }
+
+        .acceso-titulo {
+            font-size: clamp(2.375rem, 1.5rem + 2vw, 3rem);
+        }
+
+        .acceso-cuerpo {
+            margin-top: 1.125rem;
+        }
+
+        .acceso-form,
+        .acceso-fila {
+            gap: 0.875rem;
+        }
+
+        .acceso-cambio {
+            margin-top: 0.875rem;
+        }
+    }
+
+    /* Móvil y tableta: el álbum es una tira bajo la cabecera, con tu cromo en el centro.
+       En la versión sencilla, solo el formulario */
+    @media (max-width: 59.99rem) {
+        .acceso {
+            grid-template-rows: auto auto 1fr;
+        }
+
+        .acceso-col {
+            display: contents;
+        }
+
+        .acceso-head {
+            order: 1;
+        }
+
+        .acceso-album-col {
+            order: 2;
+            display: block;
+            padding: 0.75rem 1rem 0;
+        }
+
+        .acceso[data-acceso='sencillo'] .acceso-album-col {
+            display: none;
+        }
+
+        .acceso-main {
+            order: 3;
+            align-items: flex-start;
+            padding-top: 1.5rem;
+        }
+
+        .acceso-album {
+            position: relative;
+            top: auto;
+            height: 10rem;
+            min-height: 0;
+            border-radius: 1.125rem;
+        }
+
+        .acceso-album-temporada,
+        .acceso-album-frase {
+            display: none;
+        }
+
+        .acceso-album-escena {
+            container-type: normal;
+        }
+
+        .acceso-album-rejilla {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .acceso-hueco {
+            flex: none;
+            width: 4.5rem;
+            aspect-ratio: 3 / 4;
+            order: var(--movil, 9);
+        }
+
+        .acceso-hueco:not([data-movil], .acceso-hueco-tuyo) {
+            display: none;
+        }
+
+        .acceso-hueco-tuyo {
+            order: 3;
+            width: 5.5rem;
+            outline-offset: 0.25rem;
+        }
+
+        .acceso-album[data-modo='register'] .acceso-hueco-tuyo[data-vivo]:not([data-listo]) .acceso-cromo-alza {
+            transform: translateY(-0.25rem) rotate(-1.5deg);
+        }
+
+        .acceso-sello {
+            right: -0.625rem;
+            bottom: -0.625rem;
+            width: 2.25rem;
+            height: 2.25rem;
+            font-size: 0.9375rem;
+        }
+    }
+
+    @media (max-width: 30rem) {
+        .acceso-volver-texto {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .acceso-volver {
+            width: 2.75rem;
+            justify-content: center;
+            padding: 0;
+        }
+    }
+}

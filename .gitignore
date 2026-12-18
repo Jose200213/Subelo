@@ -1,0 +1,16 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.fleet/
+.nova/
+.zed/
+*.bak
+*.orig
+*.old
+
+# Material antiguo que se conserva solo en local
+practica1/
+subelo-laravel/Dockerfile
+subelo-laravel/subelo.sql

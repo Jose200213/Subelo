@@ -1,0 +1,229 @@
+/* ── 1. Valores por tema ─────────────────────────────────────────────────── */
+:root {
+    color-scheme: light;
+
+    /* Superficies: cal del campo y blanco */
+    --canvas: #f5f8f4;
+    --surface: #ffffff;
+    --raised: #ffffff;
+    --sunken: #ecf1ec;
+
+    /* Texto: el verde tinta del trazo del logo */
+    --ink: #0e1f18;
+    --muted: #56685e;
+    --line: #dde5df;
+    --line-strong: #c5d1c9;
+
+    /* Marca: esmeralda profundo para actuar */
+    --brand: #047857;
+    --brand-hover: #065f46;
+    --on-brand: #ffffff;
+    --brand-soft: #dcf5e8;
+    --brand-text: #04684c;
+
+    /* Árbitro: tarjeta roja (peligro) y amarilla (aviso) */
+    --danger: #c8261b;
+    --danger-hover: #a81f16;
+    --on-danger: #ffffff;
+    --danger-soft: #fdecea;
+    --danger-text: #b42318;
+    --warn: #f5b700;
+    --warn-soft: #fff4cc;
+    --warn-text: #6f4b00;
+    --warn-line: #f0d77a;
+
+    /* Trofeos de temporada (iconos y filetes, no fondos): contraste ≥ 3:1 sobre la superficie */
+    --trophy-gold: #a37800;
+    --trophy-silver: #64748b;
+    --trophy-bronze: #9a4a24;
+
+    --overlay: rgb(14 31 24 / 0.55);
+    --shadow-color: 150 30% 12%;
+
+    /* Cabecera translúcida y halo del foco en campos */
+    --header-bg: rgb(255 255 255 / 0.82);
+    --focus-halo: rgb(4 120 87 / 0.18);
+    /* Texto sobre el césped (.pitch), que es verde en los dos temas */
+    --board-ink: #f2fbf6;
+
+    /* Neutros con un punto de verde (sustituyen a la rampa gray de Tailwind) */
+    --gray-50: #f5f8f4;
+    --gray-100: #ecf1ec;
+    --gray-200: #dde5df;
+    --gray-300: #c5d1c9;
+    --gray-400: #93a49a;
+    --gray-500: #61736a;
+    --gray-600: #4a5b52;
+    --gray-700: #35453d;
+    --gray-800: #1f2e27;
+    --gray-900: #0e1f18;
+}
+
+.dark {
+    color-scheme: dark;
+
+    /* Estadio de noche: grafito casi neutro (un punto de verde, no un fondo verde);
+       el color queda para la menta de lo que se puede pulsar */
+    --canvas: #0e100f;
+    --surface: #151817;
+    --raised: #1b1f1d;
+    --sunken: #0a0c0b;
+
+    --ink: #edf0ee;
+    --muted: #9fa8a3;
+    --line: #252a27;
+    --line-strong: #353b38;
+
+    /* De noche la acción es la menta del logo, con texto tinta */
+    --brand: #5ee9b5;
+    --brand-hover: #8af1cb;
+    --on-brand: #002c22;
+    --brand-soft: #14302a;
+    --brand-text: #6ee7b7;
+
+    --danger: #f97066;
+    --danger-hover: #fb8c84;
+    --on-danger: #2a0a07;
+    --danger-soft: #3a1612;
+    --danger-text: #fda29b;
+    --warn: #f5b700;
+    --warn-soft: #33290a;
+    --warn-text: #fad45a;
+    --warn-line: #5c4a12;
+
+    --trophy-gold: #f2c94c;
+    --trophy-silver: #c3ccd6;
+    --trophy-bronze: #e0a370;
+
+    --overlay: rgb(4 5 5 / 0.72);
+    --shadow-color: 0 0% 0%;
+
+    --header-bg: rgb(21 24 23 / 0.8);
+    --focus-halo: rgb(94 233 181 / 0.22);
+
+    /* La rampa se invierte: gray-900 es el texto más claro y gray-50 el fondo más hondo */
+    --gray-50: #171a19;
+    --gray-100: #1c201e;
+    --gray-200: #252a27;
+    --gray-300: #353b38;
+    --gray-400: #6c7570;
+    --gray-500: #8f9893;
+    --gray-600: #adb5b0;
+    --gray-700: #c8cfcb;
+    --gray-800: #dde2df;
+    --gray-900: #eff2f0;
+}
+
+/* Color de cada deporte: --cat-fill (relleno de la ficha) y --cat-on (su texto).
+   Contraste del texto sobre el relleno ≥ 5:1 en claro y en oscuro (tenis lleva texto oscuro). */
+.cat { --cat-fill: #dde5df; --cat-on: #35453d; }
+.cat-futbol { --cat-fill: #15803d; --cat-on: #ffffff; }
+.cat-baloncesto { --cat-fill: #c2410c; --cat-on: #ffffff; }
+.cat-tenis { --cat-fill: #d9ea3f; --cat-on: #2b3000; }
+.cat-balonmano { --cat-fill: #be185d; --cat-on: #ffffff; }
+.cat-voleibol { --cat-fill: #1d4ed8; --cat-on: #ffffff; }
+/* Pádel (violeta), running (cian hondo) y otros deportes (pizarra) */
+.cat-padel { --cat-fill: #6d28d9; --cat-on: #ffffff; }
+.cat-running { --cat-fill: #0e7490; --cat-on: #ffffff; }
+.cat-otros { --cat-fill: #475569; --cat-on: #ffffff; }
+
+.dark .cat { --cat-fill: #2a302d; --cat-on: #dde2df; }
+.dark .cat-futbol { --cat-fill: #4ade80; --cat-on: #052e16; }
+.dark .cat-baloncesto { --cat-fill: #fb923c; --cat-on: #431407; }
+.dark .cat-tenis { --cat-fill: #d9ea3f; --cat-on: #2b3000; }
+.dark .cat-balonmano { --cat-fill: #f472b6; --cat-on: #500724; }
+.dark .cat-voleibol { --cat-fill: #7aa5ff; --cat-on: #0b1f4d; }
+.dark .cat-padel { --cat-fill: #c4b5fd; --cat-on: #2e1065; }
+.dark .cat-running { --cat-fill: #67e8f9; --cat-on: #083344; }
+.dark .cat-otros { --cat-fill: #cbd5e1; --cat-on: #1e293b; }
+
+/* ── 2. Tokens de Tailwind ───────────────────────────────────────────────── */
+@theme {
+    /* Tipografía: DM Sans para leer, Archivo condensada para titulares y cifras */
+    --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Archivo Variable', 'DM Sans Variable', ui-sans-serif, sans-serif;
+
+    /* Radios contenidos: el redondeo grande queda para el logo y el marcador */
+    --radius-control: 0.625rem;
+    --radius-card: 0.875rem;
+    --radius-tile: 0.75rem;
+
+    /* Movimiento */
+    --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+    /* Muelle con un rebote corto: solo para lo que «salta» (marcador, medallas, guardado) */
+    --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121 24%, 1.149 26.1%, 1.159, 1.163, 1.161 30.4%, 1.154 31.5%, 1.129 34.2%, 1.051 40.9%, 1.017 44.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+    /* Colores fijos de la marca */
+    --color-mint: #5ee9b5;
+    --color-mint-ink: #002c22;
+    --color-pitch: #063b2c;
+    --color-pitch-deep: #042a20;
+}
+
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-raised: var(--raised);
+    --color-sunken: var(--sunken);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+
+    --color-brand: var(--brand);
+    --color-brand-hover: var(--brand-hover);
+    --color-on-brand: var(--on-brand);
+    --color-brand-soft: var(--brand-soft);
+    --color-brand-text: var(--brand-text);
+
+    --color-danger: var(--danger);
+    --color-danger-hover: var(--danger-hover);
+    --color-on-danger: var(--on-danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-danger-text: var(--danger-text);
+    --color-warn: var(--warn);
+    --color-warn-soft: var(--warn-soft);
+    --color-warn-text: var(--warn-text);
+    --color-warn-line: var(--warn-line);
+
+    --color-overlay: var(--overlay);
+    --color-board-ink: var(--board-ink);
+
+    /* La rampa gray pasa a ser la de neutros verdosos y cambia sola con el tema:
+       así las vistas de Jetstream (text-gray-600, bg-gray-100…) funcionan en ambos */
+    --color-gray-50: var(--gray-50);
+    --color-gray-100: var(--gray-100);
+    --color-gray-200: var(--gray-200);
+    --color-gray-300: var(--gray-300);
+    --color-gray-400: var(--gray-400);
+    --color-gray-500: var(--gray-500);
+    --color-gray-600: var(--gray-600);
+    --color-gray-700: var(--gray-700);
+    --color-gray-800: var(--gray-800);
+    --color-gray-900: var(--gray-900);
+
+    /* Sombras con desplazamiento y desenfoque, teñidas del tema */
+    --shadow-card: 0 1px 2px hsl(var(--shadow-color) / 0.06), 0 6px 20px -8px hsl(var(--shadow-color) / 0.14);
+    --shadow-pop: 0 2px 6px hsl(var(--shadow-color) / 0.1), 0 18px 40px -12px hsl(var(--shadow-color) / 0.32);
+}
+
+/* Titular: Archivo condensada y con peso (dorsales y titulares deportivos) */
+@utility display {
+    font-family: var(--font-display);
+    font-stretch: 78%;
+    font-weight: 760;
+    letter-spacing: -0.012em;
+    line-height: 1.06;
+    text-wrap: balance;
+}
+
+/* Cifras de marcador: mismas proporciones, siempre tabulares */
+@utility score {
+    font-family: var(--font-display);
+    font-stretch: 82%;
+    font-weight: 720;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+

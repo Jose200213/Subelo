@@ -1,0 +1,184 @@
+/* ── 3. Base ─────────────────────────────────────────────────────────────── */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--line);
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+        scrollbar-color: var(--line-strong) transparent;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+        caret-color: var(--brand);
+        accent-color: var(--brand);
+    }
+
+    ::selection {
+        background-color: var(--color-mint);
+        color: var(--color-mint-ink);
+    }
+
+    /* Barras de desplazamiento finas y del tema (WebKit; Firefox usa scrollbar-color) */
+    ::-webkit-scrollbar {
+        width: 0.75rem;
+        height: 0.75rem;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background-color: var(--line-strong);
+        background-clip: content-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: var(--muted);
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    /* Foco visible y coherente en todo: anillo de marca separado del elemento */
+    :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+
+    a {
+        text-underline-offset: 0.18em;
+    }
+
+    h1,
+    h2,
+    h3 {
+        text-wrap: balance;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+    }
+}
+
+/* Fuera de @layer a propósito: así gana al plugin @tailwindcss/forms (que pinta fondo blanco,
+   esquinas rectas y foco azul) sin recurrir a !important. */
+/* Campos de formulario (también los de Jetstream): un solo estilo */
+[type='text'],
+[type='email'],
+[type='password'],
+[type='search'],
+[type='date'],
+[type='datetime-local'],
+[type='number'],
+[type='url'],
+textarea,
+select {
+    background-color: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+    border-radius: var(--radius-control);
+    min-height: 2.75rem;
+    transition:
+        border-color 150ms var(--ease-out-strong),
+        box-shadow 150ms var(--ease-out-strong);
+}
+
+[type='text']:focus,
+[type='email']:focus,
+[type='password']:focus,
+[type='search']:focus,
+[type='date']:focus,
+[type='datetime-local']:focus,
+[type='number']:focus,
+[type='url']:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--brand);
+    --tw-ring-color: var(--brand);
+    box-shadow: 0 0 0 4px var(--focus-halo);
+    outline: none;
+}
+
+::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+/* Campo con error (aria-invalid lo pone la vista): borde rojo, también con el foco */
+[aria-invalid='true']:is([type='text'], [type='email'], [type='password']) {
+    border-color: var(--danger);
+}
+
+[aria-invalid='true']:is([type='text'], [type='email'], [type='password']):focus {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--danger) 20%, transparent);
+}
+
+[type='checkbox'],
+[type='radio'] {
+    color: var(--brand);
+    background-color: var(--surface);
+    border-color: var(--line-strong);
+}
+
+/* Marcada: el fondo pasa al color de la marca. Sin esto, la regla de arriba (fuera de las capas)
+   pisaba el fondo del plugin y en claro quedaba una marca blanca sobre fondo blanco */
+[type='checkbox']:checked,
+[type='radio']:checked:not(.poll-radio) {
+    background-color: currentColor;
+    border-color: transparent;
+}
+
+[type='checkbox']:checked:disabled,
+[type='radio']:checked:disabled:not(.poll-radio) {
+    opacity: 0.55;
+}
+
+.dark [type='date']::-webkit-calendar-picker-indicator,
+.dark [type='datetime-local']::-webkit-calendar-picker-indicator {
+    filter: invert(0.85);
+}
+
+/* Fila con scroll horizontal sin barra visible (fichas de deporte en móvil) */
+.no-scrollbar {
+    scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Campo de la búsqueda rápida: sin caja (el panel ya lo enmarca). Fuera de @layer, como los
+   campos de arriba, para ganarles. */
+.palette .palette-input,
+.palette .palette-input:focus {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+    outline: none;
+    font-size: 1.0625rem;
+}
+

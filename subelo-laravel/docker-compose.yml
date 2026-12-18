@@ -1,0 +1,31 @@
+services:
+    db:
+        image: mariadb
+        restart: always
+        ports:
+            # Solo accesible desde este ordenador, no desde la red local
+            - 127.0.0.1:3306:3306
+        volumes:
+            - mariadb_data:/var/lib/mysql
+        environment:
+            MARIADB_ROOT_PASSWORD: password
+            MARIADB_DATABASE: subelo
+            TZ: Europe/Madrid
+
+    phpmyadmin:
+        image: phpmyadmin
+        restart: always
+        depends_on:
+            - db
+        environment:
+            PMA_HOST: db
+            PMA_USER: root
+            PMA_PASSWORD: password
+            MYSQL_ROOT_PASSWORD: password
+        ports:
+            # phpMyAdmin entra como root sin contraseña: solo desde este ordenador
+            - 127.0.0.1:8080:80
+
+
+volumes:
+    mariadb_data:
