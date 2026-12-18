@@ -1,5 +1,7 @@
 # Súbelo
 
+[![CI](https://github.com/Jose200213/Subelo/actions/workflows/ci.yml/badge.svg)](https://github.com/Jose200213/Subelo/actions/workflows/ci.yml)
+
 **El foro del deporte de barrio.** Aplicación web en Laravel 12 + Livewire 3 + Tailwind CSS 4 para publicar crónicas en Markdown, abrir debates, organizar partidos cuando faltan jugadores, explorar la actividad deportiva por provincia en un mapa 3D de España y competir cada mes en el ranking de temporadas.
 
 ![Portada de Súbelo en tema claro](subelo-laravel/docs/img/inicio-claro.png)
