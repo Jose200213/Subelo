@@ -4,6 +4,13 @@
 
 ![Portada de Súbelo en tema claro](subelo-laravel/docs/img/inicio-claro.png)
 
+## Demo
+
+Recorrido rápido de 1 minuto por algunas pantallas (el proyecto incluye también convocatorias con chat del equipo, encuestas, comentarios en hilos, moderación y auditoría y más cosas).
+
+https://github.com/user-attachments/assets/ed3824a0-9d96-4bc2-9815-fb94b6ebcf9a
+
+
 ## Capturas
 
 | Portada (tema oscuro) | Mapa 3D (Andalucía y hoja de Sevilla) |
