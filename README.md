@@ -21,7 +21,10 @@ https://github.com/user-attachments/assets/ed3824a0-9d96-4bc2-9815-fb94b6ebcf9a
 |---|---|
 | ![Perfil público con cromo y medallas](subelo-laravel/docs/img/perfil-album.png) | ![Ranking mensual y podio](subelo-laravel/docs/img/ranking.png) |
 
-| Asistente flotante (tecla `B`) | Vista móvil (390 px) |
+> [!IMPORTANT]
+> **El robot (asistente flotante) solo aparece con la sesión iniciada y la IA activada.** Sin IA no se ve. Para probarlo en local sin clave, pon `AYUDANTE_FALSO=true` en `.env`; con clave real, `GEMINI_API_KEY`. Más detalles en [Funciones opcionales de IA](#funciones-opcionales-de-ia-gemini).
+
+| Asistente flotante (tecla `B`, con la IA activada) | Vista móvil (390 px) |
 |---|---|
 | ![Asistente flotante de Súbelo](subelo-laravel/docs/img/asistente-bot.png) | <img src="subelo-laravel/docs/img/inicio-movil.png" alt="Portada en móvil a 390 px" width="260"> |
 
@@ -45,7 +48,7 @@ https://github.com/user-attachments/assets/ed3824a0-9d96-4bc2-9815-fb94b6ebcf9a
 
 ## Tecnologías
 
-- **Backend**: PHP 8.2+, Laravel 12, Jetstream 5 y Fortify (autenticación, verificación y 2FA).
+- **Backend**: PHP 8.2+, Laravel 12, Jetstream 5 y Fortify (autenticación y 2FA).
 - **Interfaz**: Livewire 3, Blade y Alpine.js.
 - **Estilos**: Tailwind CSS 4 con tokens semánticos propios para modo claro y oscuro.
 - **Cliente y gráficos**: Vite 6, Three.js 0.187 (carga diferida solo en `/mapa`), EasyMDE y Parsedown en modo seguro.
@@ -168,7 +171,7 @@ subelo-laravel/
 ## Créditos y autores
 
 - **Autor de esta versión**: Jose Joaquín Carral Fernández.
-- **Origen del proyecto**: Súbelo partió de una práctica inicial de la asignatura Programación Web realizada junto a Joaquín Guerra Tocino y Jhonatan Tito García; posteriormente he rehecho y ampliado el proyecto por completo (arquitectura, diseño, mapa 3D, mensajería, temporadas, moderación, auditoría, IA y suite de tests).
+- **Origen del proyecto**: Súbelo partió de una práctica inicial de la asignatura Programación Web realizada junto a Joaquín Guerra Tocino y Jhonatan Tito García; posteriormente he rehecho y ampliado el proyecto (arquitectura, diseño, mapa 3D, mensajería, temporadas, moderación, auditoría, IA y suite de tests).
 - **Cartografía del mapa de España**: contornos provinciales y autonómicos simplificados a partir de las líneas límite del **Instituto Geográfico Nacional (IGN)**, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) (`© Instituto Geográfico Nacional`).
 - **Tipografías e iconos**: *Archivo* y *DM Sans* (Fontsource, OFL) y Font Awesome Free (CC BY 4.0 / SIL OFL), servidos localmente.
 
