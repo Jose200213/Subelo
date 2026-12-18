@@ -8,9 +8,13 @@
 
 ## Demo
 
-Recorrido rápido de 1 minuto por algunas pantallas (el proyecto incluye también convocatorias con chat del equipo, encuestas, comentarios en hilos, moderación y auditoría y más cosas).
+Recorrido rápido de 1 minuto por algunas pantallas, viendo un poco cómo funciona la web y sus funcionalidades más destacadas.
 
-https://github.com/user-attachments/assets/ed3824a0-9d96-4bc2-9815-fb94b6ebcf9a
+
+
+https://github.com/user-attachments/assets/5f3abc10-fbb3-4a1b-9abd-f27fbf0affd7
+
+
 
 
 ## Capturas
