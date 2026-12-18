@@ -1,26 +1,8 @@
 # Súbelo
 
-**El foro del deporte de barrio.** Una aplicación web en Laravel para compartir crónicas en Markdown, abrir debates, organizar partidos cuando faltan jugadores, descubrir actividad deportiva por provincia en un mapa 3D de España y competir cada mes en el ranking de temporadas.
+**El foro del deporte de barrio.** Aplicación web en Laravel 12 + Livewire 3 + Tailwind CSS 4 para publicar crónicas en Markdown, organizar partidos cuando faltan jugadores, explorar la actividad deportiva por provincia en un mapa 3D de España y competir en temporadas mensuales.
 
 ![Portada de Súbelo en tema claro](subelo-laravel/docs/img/inicio-claro.png)
-
-## Qué se puede hacer
-
-- **Portada con cuatro vistas (`/`)**: *Todos* (con MVP de la semana y líder de temporada), *Para ti* (calculado según los deportes con los que interactúas y la gente a la que sigues), *Cerca de ti* (filtrado por tu provincia, sin GPS) y *Siguiendo*. Incluye buscador por texto o autor, filtros por deporte, tipo y fechas, ordenación y densidad compacta o cómoda.
-- **Mapa 3D de España (`/mapa`)**: maqueta interactiva con Three.js (y mapa plano en SVG cuando no hay WebGL o se reduce el movimiento) con cifras por comunidad y provincia, buscador por provincia, ciudad o isla, filtro por deporte, hoja lateral de partidos y crónicas, y vista alternativa en lista.
-- **Cuatro tipos de publicación y encuestas**:
-  - *Crónica* con botón «Yo estuve allí» y sello de resultado verificado.
-  - *Debate* para comentar normas, material o ligas.
-  - *Faltan jugadores* con plazas limitadas, fecha y hora, exportación a Google Calendar o `.ics` y **chat de grupo** para los apuntados.
-  - *Busco rival* para concertar amistosos.
-  - Cualquier publicación puede llevar una encuesta integrada.
-- **Comentarios en hilos**: hasta tres niveles de respuestas, menciones `@usuario`, comentario destacado por el autor y ordenación por *Mejores*, *Recientes* o *Antiguos* sin recargar la página.
-- **Perfil público en formato álbum (`/u/{usuario}`)**: doble página con cromo 3D giratorio (cinco acabados según el nivel: Debutante, Suplente, Titular, Crack y Leyenda), seis medallas coleccionables, chapitas, escalera de puntos, «Su mejor post», trofeos de temporada y mapa de actividad de 26 semanas.
-- **Temporadas y ranking (`/ranking`, `/temporadas`)**: cada mes natural es una temporada con podio de oro, plata y bronce y archivo histórico. Los autovotos nunca cuentan para reputación, medallas ni MVP.
-- **Mensajes directos y chat del equipo (`/mensajes`)**: texto plano (sin HTML ni enlaces automáticos), contexto de publicación, bloqueos entre usuarios y reportes con contexto acotado.
-- **Moderación y auditoría (`/moderation-panel`, `/admin-panel`)**: colas de reportes y apelaciones, avisos, suspensiones y baneos con historial, registro de auditoría de solo inserción y resumen de actividad del equipo para administración.
-- **Teclado y accesibilidad**: búsqueda rápida con `Ctrl+K` o `/` (publicaciones, usuarios y provincias), atajos de teclado (`?` para verlos o desactivarlos), tema claro/oscuro, objetivos táctiles de 44 px y soporte de `prefers-reduced-motion`.
-- **Funciones opcionales de IA con Gemini**: ayudante para convertir notas en borradores Markdown, asistente de dudas sobre Súbelo y el foro con citas verificadas, y segunda opinión orientativa para moderadores. **Sin clave de API la web funciona exactamente igual y los controles de IA no se muestran.**
 
 ## Capturas
 
@@ -28,87 +10,61 @@
 |---|---|
 | ![Portada en tema oscuro](subelo-laravel/docs/img/inicio-oscuro.png) | ![Mapa 3D con hoja de Sevilla abierta](subelo-laravel/docs/img/mapa-3d.png) |
 
-| Perfil público (álbum de cromos) | Ranking de temporada |
+| Perfil en formato álbum | Ranking de temporada |
 |---|---|
 | ![Perfil público con cromo y medallas](subelo-laravel/docs/img/perfil-album.png) | ![Ranking mensual y podio](subelo-laravel/docs/img/ranking.png) |
 
 | Asistente flotante (tecla `B`) | Vista móvil (390 px) |
 |---|---|
-| ![Asistente flotante de Súbelo](subelo-laravel/docs/img/asistente-bot.png) | <img src="subelo-laravel/docs/img/inicio-movil.png" alt="Portada en móvil a 390 px" width="260"> |
+| ![Asistente flotante de Súbelo](subelo-laravel/docs/img/asistente-bot.png) | <img src="subelo-laravel/docs/img/inicio-movil.png" alt="Portada en móvil a 390 px" width="250"> |
 
-## Tecnologías
+## Funciones principales
 
-- **Backend**: PHP 8.2+, Laravel 12, Jetstream 5 y Fortify (autenticación, verificación y 2FA).
-- **Interfaz**: Livewire 3, Blade y Alpine.js.
-- **Estilos**: Tailwind CSS 4 con tokens semánticos propios para claro y oscuro.
-- **Cliente y gráficos**: Vite 6, Three.js 0.187 (carga diferida solo en `/mapa`), EasyMDE y Parsedown en modo seguro.
-- **Base de datos**: MariaDB en Docker (los tests corren sobre SQLite en memoria).
-- **Calidad**: PHPUnit (más de 900 tests) y Laravel Pint.
+- **Portada con 4 pestañas (`/`)**: *Todos* (MVP de la semana y líder de temporada), *Para ti* (según tus deportes y gente a la que sigues), *Cerca de ti* (por provincia, sin GPS) y *Siguiendo*, con buscador, filtros y vista compacta.
+- **4 tipos de publicación + encuestas**: *Crónica* (sello «Yo estuve allí»), *Debate*, *Faltan jugadores* (plazas, calendario Google/`.ics` y **chat del equipo**) y *Busco rival*. Cualquier post admite encuesta.
+- **Mapa 3D de España (`/mapa`)**: maqueta con Three.js (con alternativa SVG sin WebGL), buscador por provincia, ciudad o isla, filtro por deporte y vista en lista accesible.
+- **Comentarios en hilos**: hasta 3 niveles, `@menciones`, comentario destacado y ordenación (*Mejores / Recientes / Antiguos*) sin recargar.
+- **Perfil como álbum de cromos (`/u/{usuario}`)**: cromo 3D giratorio con 5 acabados según nivel, 6 medallas, chapitas, trofeos de temporada y mapa de actividad de 26 semanas.
+- **Temporadas y ranking (`/ranking`, `/temporadas`)**: podio mensual automático (oro, plata y bronce); los autovotos nunca suman puntos ni medallas.
+- **Mensajes directos y chat del equipo (`/mensajes`)**: texto plano, contexto de post, bloqueos y reportes con contexto acotado.
+- **Moderación y auditoría (`/moderation-panel`, `/admin-panel`)**: reportes, apelaciones, sanciones con historial, registro de auditoría inmutable y resumen de actividad del equipo.
+- **Atajos y accesibilidad**: búsqueda rápida (`Ctrl+K` / `/`), atajos de teclado (`?`), tema claro/oscuro y soporte de `prefers-reduced-motion`.
+- **IA opcional con Gemini**: ayudante de borrador, asistente del foro con citas verificadas y segunda opinión en moderación. **Sin clave API la web funciona exactamente igual.**
 
-## Requisitos
+## Stack y requisitos
 
-- **PHP** >= 8.2 con las extensiones `pdo_mysql`, `pdo_sqlite`, `mbstring`, `fileinfo` y `gd`
-- **Composer** >= 2.6
-- **Node.js** >= 20 y **npm** >= 10
-- **Docker** y **Docker Compose** (o un servidor MariaDB 10.11+ / 11 en local)
+**Stack**: PHP 8.2+, Laravel 12, Jetstream 5 / Fortify, Livewire 3, Alpine.js, Tailwind CSS 4, Vite 6, Three.js 0.187, EasyMDE, Parsedown y MariaDB (tests en SQLite en memoria).
+
+**Requisitos en local**: PHP >= 8.2 (`pdo_mysql`, `pdo_sqlite`, `mbstring`, `fileinfo`, `gd`), Composer >= 2.6, Node.js >= 20, npm >= 10 y Docker con Docker Compose.
 
 ## Instalación en local
-
-1. Clona el repositorio y entra en la carpeta de la aplicación:
 
 ```bash
 git clone https://github.com/Jose200213/Subelo.git
 cd Subelo/subelo-laravel
-```
 
-2. Instala las dependencias de PHP y JavaScript y compila los estilos y scripts:
-
-```bash
 composer install
 npm install
 npm run build
+
+docker compose up -d          # MariaDB (:3306) y phpMyAdmin (:8080)
+composer run setup            # crea .env, APP_KEY, migraciones, datos demo y storage:link
+composer run dev              # arranca la web en http://localhost:8000
 ```
 
-3. Levanta la base de datos MariaDB con Docker (también arranca phpMyAdmin en `http://localhost:8080`):
-
-```bash
-docker compose up -d
-```
-
-> Si ya tienes otro MySQL o MariaDB usando el puerto `3306` (por ejemplo XAMPP), páralo antes o ajusta `DB_PORT` en `.env`.
-
-4. Crea `.env`, genera la clave, aplica las migraciones, carga los datos de ejemplo y crea el enlace de `storage`:
-
-```bash
-composer run setup
-```
-
-> Si prefieres ejecutarlo paso a paso: `cp .env.example .env`, `php artisan key:generate`, `php artisan migrate`, `php artisan db:seed` y `php artisan storage:link`.
-
-5. Arranca el entorno de desarrollo (servidor, cola, logs, Vite y tareas programadas):
-
-```bash
-composer run dev
-```
-
-La aplicación queda abierta en [http://localhost:8000](http://localhost:8000).
+> Si ya tienes otro MySQL/MariaDB en el puerto `3306` (por ejemplo XAMPP), páralo antes o cambia `DB_PORT` en `.env`.
 
 ## Cuentas de ejemplo
 
-`php artisan db:seed` crea cuentas y contenido de prueba de forma idempotente (puedes volver a ejecutarlo sin duplicar datos):
+`composer run setup` (o `php artisan db:seed`) crea estas cuentas locales de forma idempotente:
 
 | Rol | Correo | Contraseña | Qué permite probar |
 |---|---|---|---|
 | Administrador | `admin@admin.com` | `administrador` | `/admin-panel`: reportes, apelaciones, roles, auditoría y actividad del equipo |
 | Moderadora | `lucia@subelo.test` | `subelo-demo` | `/moderation-panel`: reportes y apelaciones de usuarios normales |
-| Usuario activo | `marcos@subelo.test` | `subelo-demo` | Nivel Crack, pestañas *Para ti* / *Cerca de ti* / *Siguiendo*, mensajes y álbum |
+| Usuario activo | `marcos@subelo.test` | `subelo-demo` | Nivel Crack, *Para ti* / *Cerca de ti* / *Siguiendo*, mensajes y álbum |
 | Usuaria | `ana@subelo.test` | `subelo-demo` | Medalla «Juego limpio», convocatorias y mensajes |
-| Usuario suspendido | `pablo@subelo.test` | `subelo-demo` | Aviso de suspensión activa y apelación pendiente |
-
-Comandos útiles incluidos:
-- `php artisan temporadas:cerrar` — cierra temporadas pasadas y entrega trofeos (programado a diario a las 00:10).
-- `php artisan demo:partidos` — renueva las fechas de convocatorias demo para que el mapa mantenga partidos futuros.
-- `php artisan demo:variar` — limpia comentarios demo repetidos sin tocar cuentas reales.
+| Suspendido | `pablo@subelo.test` | `subelo-demo` | Aviso de suspensión activa y apelación pendiente |
 
 ## Tests
 
@@ -116,56 +72,36 @@ Comandos útiles incluidos:
 composer test
 ```
 
-La suite se ejecuta sobre SQLite en memoria y simula las llamadas a Gemini con `Http::fake`, así que no necesita base de datos externa ni clave de API.
+Ejecuta más de 900 tests en SQLite en memoria y simula Gemini con `Http::fake` (no necesita base externa ni clave API).
 
-## Funciones opcionales de IA (Gemini)
+## IA opcional (Gemini)
 
-Sin `GEMINI_API_KEY` en `.env`, los botones de IA no aparecen y el servidor rechaza sus peticiones. Para probarlas con el nivel gratuito de [Google AI Studio](https://aistudio.google.com/apikey), añade en tu `.env` local (nunca en Git):
+Sin `GEMINI_API_KEY` en `.env`, los controles de IA permanecen ocultos y bloqueados en el servidor. Para activarlos en local con el nivel gratuito de [Google AI Studio](https://aistudio.google.com/apikey):
 
 ```dotenv
 GEMINI_API_KEY=tu-clave
 GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
-Si quieres probar la interfaz de IA en local sin clave ni llamadas externas (solo funciona con `APP_ENV=local`):
-
-```dotenv
-AYUDANTE_FALSO=true
-```
-
-Nunca se envían correos, nombres reales ni mensajes privados a Google. Los logs guardan solo metadatos (usuario, estado HTTP y duración) y hay límites diarios por usuario y globales.
+Para probar la interfaz sin clave ni llamadas externas (`APP_ENV=local`): `AYUDANTE_FALSO=true`. Nunca se envían correos, nombres reales ni mensajes privados a Google.
 
 ## Estructura
 
 ```text
 subelo-laravel/
-├── app/
-│   ├── Actions/        # Casos de uso (votos, convocatorias, sanciones, mensajes, IA)
-│   ├── Console/        # Comandos programados (temporadas:cerrar, demo:partidos, demo:variar)
-│   ├── Http/           # Controladores y middlewares (roles, baneo, cabeceras de seguridad)
-│   ├── Livewire/       # Componentes interactivos y Form Objects
-│   ├── Models/         # Modelos Eloquent y scopes sin N+1
-│   ├── Notifications/  # Notificaciones en base de datos
-│   ├── Policies/       # Autorización en servidor
-│   └── Support/        # Lógica de dominio (Reputacion, Mapa, ParaTi, Limpieza, Asistente)
-├── database/           # 38 migraciones, factories y seeders reproducibles
-├── docs/img/           # Capturas del README
-├── resources/
-│   ├── css/            # Estilos divididos por módulos (tokens, componentes, álbum, mapa)
-│   ├── js/             # Interacciones, álbum, atajos, mapa 3D y asistente
-│   └── views/          # Plantillas Blade, parciales y componentes
-├── routes/             # Rutas web, consola y API
-└── tests/              # Tests Feature y Unit
+├── app/            # Actions, Console, Http, Livewire, Models, Notifications, Policies y Support
+├── database/       # 38 migraciones, factories y seeders reproducibles
+├── docs/img/       # Capturas del README
+├── resources/      # CSS modular, JS (álbum, mapa 3D, atajos, asistente) y vistas Blade
+├── routes/         # Rutas web, consola y API
+└── tests/          # Suite Feature y Unit
 ```
 
-## Créditos y autores
+## Créditos, autores y licencia
 
 Súbelo nació como trabajo de la asignatura Programación Web junto a Joaquín Guerra Tocino y Jhonatan Tito García. Esta versión la he rehecho y ampliado yo.
 
 - **Autores**: Jose Joaquín Carral Fernández, Joaquín Guerra Tocino y Jhonatan Tito García.
-- **Cartografía del mapa de España**: contornos provinciales y autonómicos simplificados a partir de las líneas límite del **Instituto Geográfico Nacional (IGN)**, bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) (`© Instituto Geográfico Nacional`).
+- **Mapa de España**: contornos simplificados del **Instituto Geográfico Nacional (IGN)**, licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es) (`© Instituto Geográfico Nacional`).
 - **Tipografías e iconos**: *Archivo* y *DM Sans* (Fontsource, OFL) y Font Awesome Free (CC BY 4.0 / SIL OFL), servidos localmente.
-
-## Licencia
-
-Distribuido bajo licencia [MIT](LICENSE).
+- **Licencia**: [MIT](LICENSE).
