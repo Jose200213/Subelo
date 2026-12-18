@@ -378,7 +378,7 @@
     .acceso-mini-banda {
         padding: 5cqi 7cqi;
         background-color: var(--papel-banda);
-        color: #35453d;
+        color: #1e2b24;
         font-size: max(0.5625rem, 7.6cqi);
         font-weight: 700;
         line-height: 1.1;
@@ -439,9 +439,9 @@
     .acceso-mini[data-nivel='leyenda'] .acceso-mini-banda { background-color: #f2c94c; color: #3a2a00; }
     .acceso-mini[data-nivel='leyenda'] { box-shadow: inset 0 0 0 2px #a37800, var(--papel-sombra); }
 
-    /* En el registro los demás pasan a segundo plano: el protagonista es tu cromo */
+    /* En el registro los demás pasan a segundo plano sin perder contraste en sus etiquetas */
     .acceso-album[data-modo='register'] .acceso-mini {
-        opacity: 0.68;
+        filter: saturate(0.8);
     }
 
     /* ── Tu hueco y tu cromo ── */

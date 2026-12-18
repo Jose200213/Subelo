@@ -1253,7 +1253,7 @@
 
     .slot-num {
         font-size: 1.2rem;
-        color: var(--line-strong);
+        color: var(--muted);
     }
 
     .slot-pending-dot {

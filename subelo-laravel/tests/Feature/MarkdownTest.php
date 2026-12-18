@@ -51,6 +51,14 @@ class MarkdownTest extends TestCase
         $this->assertStringContainsString('<h6>Nota</h6>', $html);
     }
 
+    public function test_un_post_que_empieza_por_h2_o_h3_no_salta_niveles_de_titulo(): void
+    {
+        $html = Markdown::toHtml("## Crónica\n\n### Detalles");
+
+        $this->assertStringContainsString('<h2>Crónica</h2>', $html);
+        $this->assertStringContainsString('<h3>Detalles</h3>', $html);
+    }
+
     public function test_el_extracto_es_texto_plano_de_unos_280_caracteres(): void
     {
         $contenido = "# Gran final\n\n![foto](https://ejemplo.com/a.jpg)\n\nFue un **partido** [increíble](https://ejemplo.com).\n\n"

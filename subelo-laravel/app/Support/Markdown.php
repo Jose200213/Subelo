@@ -42,7 +42,31 @@ class Markdown extends Parsedown
             $parser->inlineMarkerList .= '@';
         }
 
-        return $parser->text((string) $text);
+        return self::normalizarJerarquiaTitulos($parser->text((string) $text));
+    }
+
+    /**
+     * Si el post empieza por ## o ### sin haber usado #, sube sus títulos para
+     * que el mayor del cuerpo sea <h2> y no salte de <h1> a <h3> en el detalle.
+     */
+    private static function normalizarJerarquiaTitulos(string $html): string
+    {
+        if (! preg_match_all('/<h([2-6])\b/i', $html, $matches)) {
+            return $html;
+        }
+
+        $min = min(array_map('intval', $matches[1]));
+        if ($min <= 2) {
+            return $html;
+        }
+
+        $desfase = $min - 2;
+
+        return (string) preg_replace_callback(
+            '/<(\/?)h([2-6])\b/i',
+            fn (array $m) => '<'.$m[1].'h'.max(2, (int) $m[2] - $desfase),
+            $html,
+        );
     }
 
     /**
