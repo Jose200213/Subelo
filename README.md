@@ -8,11 +8,14 @@
 
 ## Demo
 
-Recorrido rápido de 1 minuto por algunas pantallas, viendo un poco cómo funciona la web y sus funcionalidades más destacadas.
+Recorrido rápido de 1 minuto por algunas pantallas, viendo un poco cómo funciona la web y sus funcionalidades más destacadas
 
 
 
-https://github.com/user-attachments/assets/5f3abc10-fbb3-4a1b-9abd-f27fbf0affd7
+
+https://github.com/user-attachments/assets/84ad173d-024e-44e2-b8a2-d937bf90fc2f
+
+
 
 
 
