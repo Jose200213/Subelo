@@ -38,13 +38,13 @@ https://github.com/user-attachments/assets/84ad173d-024e-44e2-b8a2-d937bf90fc2f
 
 ---
 
-## Español
+# Español
 
 Súbelo es una aplicación web para publicar crónicas de partidos, abrir debates, organizar partidos cuando faltan jugadores, ver qué se juega en cada provincia en un mapa 3D de España y competir cada mes en un ranking por temporadas.
 
 [Qué incluye](#qué-incluye) · [Tecnologías](#tecnologías) · [Arquitectura](#arquitectura-del-sistema) · [Instalación](#instalación-en-local) · [Cuentas de ejemplo](#cuentas-de-ejemplo) · [Tests](#tests) · [IA](#funciones-opcionales-de-ia) · [Estructura](#estructura-del-proyecto)
 
-### Qué incluye
+## Qué incluye
 
 - **Portada con cuatro pestañas**: *Todos*, *Para ti* (según tus deportes y la gente a la que sigues), *Cerca de ti* (por provincia, sin GPS) y *Siguiendo*. Con buscador, filtros y vista compacta.
 - **Mapa 3D de España**: partidos y crónicas por comunidad y provincia, con buscador, filtro por deporte y una versión plana automática si el navegador no admite WebGL.
@@ -60,7 +60,7 @@ Súbelo es una aplicación web para publicar crónicas de partidos, abrir debate
 > [!IMPORTANT]
 > El robot (asistente flotante) solo aparece con la sesión iniciada y la IA activada. Para probarlo en local sin clave, pon `AYUDANTE_FALSO=true` en `.env`. Más detalles en [Funciones opcionales de IA](#funciones-opcionales-de-ia).
 
-### Tecnologías
+## Tecnologías
 
 **Backend**
 - PHP 8.2+ y Laravel 12
@@ -81,7 +81,7 @@ Súbelo es una aplicación web para publicar crónicas de partidos, abrir debate
 **Testing y calidad**
 - PHPUnit, Laravel Pint y GitHub Actions
 
-### Arquitectura del sistema
+## Arquitectura del sistema
 
 Es una aplicación Laravel (MVC) organizada por capas. Los permisos se comprueban siempre en el servidor y los procesos con más lógica están en clases propias (*Actions*). Las operaciones sencillas, como votar o guardar una publicación, las resuelve el propio componente.
 
@@ -123,6 +123,7 @@ flowchart TD
     L -->|"4. Autorizar"| P
     P -->|"5. Ejecutar"| A
     C --> S
+    C --> M
     A --> S
     A --> N
     S --> M
@@ -145,27 +146,27 @@ flowchart TD
     linkStyle default stroke:#10b981,stroke-width:2px
 ```
 
-#### Design patterns
+### Design patterns
 
 - **Action** (`app/Actions`): una clase por proceso, como publicar un comentario, apuntarse a un partido o aplicar una sanción.
 - **Policy** (`app/Policies`): reúne los permisos de cada rol, siempre comprobados en el servidor.
 - **Form Object** (`app/Livewire/Forms`): crear y editar comparten las mismas reglas de validación.
 - **Gateway** (`ClienteGemini`): toda la comunicación con la API de Gemini está en una sola clase.
 
-#### Decisiones técnicas
+### Decisiones técnicas
 
 - Las operaciones delicadas usan transacciones y bloqueo de filas: dos personas no pueden ocupar la última plaza de un partido ni dos moderadores resolver el mismo reporte.
 - Los listados evitan el problema N+1, y hay tests que fallan si una página empieza a hacer más consultas.
 - El servidor comprueba las citas del asistente: solo se muestran publicaciones que existen y que se le enviaron a la IA.
 
-### Requisitos
+## Requisitos
 
 - **PHP** >= 8.2 con las extensiones `pdo_mysql`, `pdo_sqlite`, `mbstring`, `fileinfo` y `gd`
 - **Composer** >= 2.6
 - **Node.js** >= 20 y **npm** >= 10
 - **Docker** y **Docker Compose** (o un servidor MariaDB 10.11+ / 11 en local)
 
-### Instalación en local
+## Instalación en local
 
 1. Clona el repositorio y entra en la carpeta de la aplicación:
 
@@ -204,7 +205,7 @@ composer run dev
 
 La aplicación queda abierta en [http://localhost:8000](http://localhost:8000).
 
-### Cuentas de ejemplo
+## Cuentas de ejemplo
 
 `composer run setup` crea estas cuentas y decenas de usuarios más repartidos por provincias:
 
@@ -222,7 +223,7 @@ Comandos útiles:
 - `php artisan demo:partidos`: renueva las fechas de los partidos de ejemplo.
 - `php artisan demo:variar`: elimina comentarios de ejemplo repetidos.
 
-### Tests
+## Tests
 
 ```bash
 composer test
@@ -230,7 +231,7 @@ composer test
 
 Más de 900 tests sobre SQLite en memoria. La API de Gemini se simula, así que no hace falta clave ni base de datos externa. GitHub Actions los ejecuta en cada subida a `main`.
 
-### Funciones opcionales de IA
+## Funciones opcionales de IA
 
 Sin `GEMINI_API_KEY`, los controles de IA están ocultos y bloqueados en el servidor. Para activarlos con el nivel gratuito de [Google AI Studio](https://aistudio.google.com/apikey), añade en tu `.env` local (nunca en Git):
 
@@ -247,7 +248,7 @@ AYUDANTE_FALSO=true
 
 Nunca se envían correos, nombres reales ni mensajes privados a Google. Los registros guardan solo metadatos y hay límites diarios por usuario y globales.
 
-### Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 subelo-laravel/
@@ -266,7 +267,7 @@ subelo-laravel/
 └── tests/              # Tests Feature y Unit
 ```
 
-### Autor
+## Autor
 
 Jose Joaquín Carral Fernández.
 
@@ -278,13 +279,13 @@ Contornos del mapa: © Instituto Geográfico Nacional, simplificados ([CC BY 4.0
 
 ---
 
-## English
+# English
 
 Súbelo is a web app where people post match stories, start debates, organize games when a team needs more players, see what is being played in each province on a 3D map of Spain, and compete in a monthly ranking. The app interface is in Spanish.
 
 [Features](#features) · [Tech stack](#tech-stack) · [Architecture](#system-architecture) · [Getting started](#getting-started) · [Demo accounts](#demo-accounts) · [Testing](#testing) · [AI](#optional-ai-features) · [Structure](#project-structure)
 
-### Features
+## Features
 
 - **Home page with four tabs**: *All*, *For you* (based on your sports and the people you follow), *Near you* (by province, no GPS) and *Following*. With search, filters and a compact view.
 - **3D map of Spain**: games and stories by region and province, with search, a sport filter and an automatic flat version when the browser doesn't support WebGL.
@@ -300,7 +301,7 @@ Súbelo is a web app where people post match stories, start debates, organize ga
 > [!IMPORTANT]
 > The robot (floating assistant) only shows up when you are logged in and AI is enabled. To try it locally without a key, set `AYUDANTE_FALSO=true` in `.env`. More details in [Optional AI features](#optional-ai-features).
 
-### Tech stack
+## Tech stack
 
 **Backend**
 - PHP 8.2+ and Laravel 12
@@ -321,7 +322,7 @@ Súbelo is a web app where people post match stories, start debates, organize ga
 **Testing and quality**
 - PHPUnit, Laravel Pint and GitHub Actions
 
-### System Architecture
+## System Architecture
 
 It is a Laravel (MVC) application organized in layers. Permissions are always checked on the server, and the more complex processes have their own classes (*Actions*). Simple operations, such as voting or saving a post, are handled by the component itself.
 
@@ -363,6 +364,7 @@ flowchart TD
     L -->|"4. Authorize"| P
     P -->|"5. Run"| A
     C --> S
+    C --> M
     A --> S
     A --> N
     S --> M
@@ -385,27 +387,27 @@ flowchart TD
     linkStyle default stroke:#10b981,stroke-width:2px
 ```
 
-#### Design patterns used
+### Design patterns
 
 - **Action** (`app/Actions`): one class per process, such as publishing a comment, joining a game or applying a sanction.
 - **Policy** (`app/Policies`): keeps the permissions of each role together, always checked on the server.
 - **Form Object** (`app/Livewire/Forms`): creating and editing share the same validation rules.
 - **Gateway** (`ClienteGemini`): all communication with the Gemini API is in a single class.
 
-#### Technical decisions
+### Technical decisions
 
 - Sensitive operations use transactions and row locking: two people can't take the last spot in a game, and two moderators can't resolve the same report.
 - Lists avoid the N+1 problem, and there are tests that fail if a page starts running more queries.
 - The server checks the assistant's citations: it only shows posts that exist and that were sent to the AI.
 
-### Requirements
+## Requirements
 
 - **PHP** >= 8.2 with the `pdo_mysql`, `pdo_sqlite`, `mbstring`, `fileinfo` and `gd` extensions
 - **Composer** >= 2.6
 - **Node.js** >= 20 and **npm** >= 10
 - **Docker** and **Docker Compose** (or a local MariaDB 10.11+ / 11 server)
 
-### Getting started
+## Getting started
 
 1. Clone the repository and go to the app folder:
 
@@ -444,7 +446,7 @@ composer run dev
 
 The app will be running at [http://localhost:8000](http://localhost:8000).
 
-### Demo accounts
+## Demo accounts
 
 `composer run setup` creates these accounts and dozens of other users from different provinces:
 
@@ -462,7 +464,7 @@ Useful commands:
 - `php artisan demo:partidos`: refreshes the dates of the sample games.
 - `php artisan demo:variar`: removes repeated sample comments.
 
-### Testing
+## Testing
 
 ```bash
 composer test
@@ -470,7 +472,7 @@ composer test
 
 More than 900 tests on in-memory SQLite. The Gemini API is mocked, so no key or external database is needed. GitHub Actions runs them on every push to `main`.
 
-### Optional AI features
+## Optional AI features
 
 Without `GEMINI_API_KEY`, the AI controls are hidden and blocked on the server. To enable them with the free tier of [Google AI Studio](https://aistudio.google.com/apikey), add this to your local `.env` (never to Git):
 
@@ -487,7 +489,7 @@ AYUDANTE_FALSO=true
 
 Emails, real names and private messages are never sent to Google. Logs only store metadata, and there are daily limits per user and for the whole site.
 
-### Project structure
+## Project structure
 
 ```text
 subelo-laravel/
@@ -506,7 +508,7 @@ subelo-laravel/
 └── tests/              # Feature and Unit tests
 ```
 
-### Author
+## Author
 
 Jose Joaquín Carral Fernández.
 
