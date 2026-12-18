@@ -32,6 +32,17 @@ https://github.com/user-attachments/assets/84ad173d-024e-44e2-b8a2-d937bf90fc2f
 Es una aplicación Laravel (MVC) organizada por capas. Los permisos se comprueban siempre en el servidor y los procesos con más lógica viven en clases con una sola responsabilidad (*Actions*). Las operaciones sencillas, como votar o guardar una publicación, las resuelve el propio componente.
 
 ```mermaid
+---
+config:
+  layout: dagre
+  flowchart:
+    wrappingWidth: 340
+    nodeSpacing: 35
+    rankSpacing: 35
+    subGraphTitleMargin:
+      top: 6
+      bottom: 18
+---
 flowchart TD
     U(["👤 Usuario"])
     UI["🖥️ Navegador<br/>Blade · Livewire<br/>Alpine.js · Tailwind CSS<br/>Three.js en el mapa"]
@@ -40,7 +51,7 @@ flowchart TD
         MW["🛡️ Middleware<br/>sesión, baneos y cabeceras de seguridad"]
         C["Controladores<br/>páginas"]
         L["Componentes Livewire<br/>y Form Objects"]
-        P{"Policies<br/>¿tiene permiso?"}
+        P["🔑 Policies<br/>¿tiene permiso?"]
         A["⚙️ Actions<br/>casos de uso"]
         S["Support<br/>reglas del dominio"]
         N["🔔 Notificaciones"]
@@ -51,7 +62,7 @@ flowchart TD
     IA["✨ API de Gemini<br/>(opcional)"]
     T(["⏰ Tareas programadas"])
 
-    U -->|"1. Abre una página o pulsa un botón"| UI
+    U -->|"1. Usa la web"| UI
     UI -->|"2. Petición HTTP"| MW
     MW -->|"3a. Ver una página"| C
     MW -->|"3b. Interactuar"| L
@@ -63,10 +74,10 @@ flowchart TD
     S --> M
     A --> M
     N --> M
-    M <-->|"6. Leer y guardar"| DB
+    M -->|"6. Leer y guardar"| DB
     APP -.->|"7. HTML"| UI
     T -.->|"Cerrar la temporada"| A
-    A <-.->|"Pregunta y respuesta<br/>con citas verificadas"| IA
+    A -.->|"Pregunta y respuesta<br/>con citas verificadas"| IA
 
     classDef cliente fill:#d1fae5,stroke:#047857,color:#052e1c
     classDef servidor fill:#ffffff,stroke:#047857,color:#052e1c
@@ -274,6 +285,17 @@ subelo-laravel/
 It is a Laravel (MVC) application organized in layers. Permissions are always checked on the server, and the more complex processes live in classes with a single responsibility (*Actions*). Simple operations, such as voting or saving a post, are handled by the component itself.
 
 ```mermaid
+---
+config:
+  layout: dagre
+  flowchart:
+    wrappingWidth: 340
+    nodeSpacing: 35
+    rankSpacing: 35
+    subGraphTitleMargin:
+      top: 6
+      bottom: 18
+---
 flowchart TD
     U(["👤 User"])
     UI["🖥️ Browser<br/>Blade · Livewire<br/>Alpine.js · Tailwind CSS<br/>Three.js on the map"]
@@ -282,7 +304,7 @@ flowchart TD
         MW["🛡️ Middleware<br/>session, bans and security headers"]
         C["Controllers<br/>pages"]
         L["Livewire components<br/>and Form Objects"]
-        P{"Policies<br/>is it allowed?"}
+        P["🔑 Policies<br/>is it allowed?"]
         A["⚙️ Actions<br/>use cases"]
         S["Support<br/>domain rules"]
         N["🔔 Notifications"]
@@ -293,7 +315,7 @@ flowchart TD
     IA["✨ Gemini API<br/>(optional)"]
     T(["⏰ Scheduled tasks"])
 
-    U -->|"1. Opens a page or clicks a button"| UI
+    U -->|"1. Uses the site"| UI
     UI -->|"2. HTTP request"| MW
     MW -->|"3a. View a page"| C
     MW -->|"3b. Interact"| L
@@ -305,10 +327,10 @@ flowchart TD
     S --> M
     A --> M
     N --> M
-    M <-->|"6. Read and save"| DB
+    M -->|"6. Read and save"| DB
     APP -.->|"7. HTML"| UI
     T -.->|"Close the season"| A
-    A <-.->|"Question and answer<br/>with verified sources"| IA
+    A -.->|"Question and answer<br/>with verified sources"| IA
 
     classDef cliente fill:#d1fae5,stroke:#047857,color:#052e1c
     classDef servidor fill:#ffffff,stroke:#047857,color:#052e1c
