@@ -111,6 +111,7 @@ class PreguntaForo extends Component
             $this->refrescarCupo();
             $this->parado = $this->parado || $e->bloquea();
             $this->preguntaReintento = (! $e->bloquea() && $texto !== '') ? $texto : null;
+            $this->dispatch('chat-nuevo-mensaje'); // baja hasta el aviso
 
             return null;
         }

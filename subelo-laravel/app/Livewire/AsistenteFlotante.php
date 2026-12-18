@@ -79,6 +79,7 @@ class AsistenteFlotante extends Component
         } catch (AuthorizationException) {
             $this->aviso = 'Tu cuenta no puede usar el asistente en este momento.';
             $this->parado = true;
+            $this->dispatch('bot-nuevo-mensaje');
 
             return;
         } catch (ConsultaNoDisponible $e) {
@@ -86,6 +87,7 @@ class AsistenteFlotante extends Component
             $this->refrescarCupo();
             $this->parado = $this->parado || $e->bloquea();
             $this->preguntaReintento = (! $e->bloquea() && $texto !== '') ? $texto : null;
+            $this->dispatch('bot-nuevo-mensaje'); // baja hasta el aviso
 
             return;
         }

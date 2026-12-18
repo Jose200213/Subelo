@@ -943,6 +943,37 @@ class PreguntaForoTest extends TestCase
             ->assertSee('Hay cinco niveles desde Debutante hasta Leyenda.');
     }
 
+    /**
+     * Si el `x-data` cambia entre un render y otro, Alpine reinicia el componente: el panel flotante
+     * se cerraba solo y el usuario no llegaba a ver el aviso de error.
+     */
+    public function test_si_la_ia_falla_el_chat_no_se_reinicia_y_baja_hasta_el_aviso(): void
+    {
+        Http::fake([self::URL => Http::response(['error' => ['message' => 'fallo']], 503)]);
+        $usuario = User::factory()->create();
+
+        foreach ([AsistenteFlotante::class => 'bot-nuevo-mensaje', PreguntaForo::class => 'chat-nuevo-mensaje'] as $componente => $evento) {
+            $chat = Livewire::actingAs($usuario)->test($componente);
+            $antes = $this->xData($chat->html());
+
+            $chat->set('pregunta', '¿Cómo se ganan puntos en el ranking?')
+                ->call('preguntar')
+                ->assertSee('Reintentar')
+                ->assertDispatched($evento);
+
+            $this->assertStringContainsString('estadoBot', $antes);
+            $this->assertSame($antes, $this->xData($chat->html()), $componente);
+        }
+    }
+
+    private function xData(string $html): string
+    {
+        $documento = new DOMDocument;
+        @$documento->loadHTML('<?xml encoding="utf-8"?>'.$html);
+
+        return (new DOMXPath($documento))->evaluate('string(//*[contains(@x-data, "estadoBot")]/@x-data)');
+    }
+
     public function test_titulo_sin_publicaciones_solo_sale_al_buscar_publicaciones_y_no_en_rechazos_ni_dudas_web(): void
     {
         $usuario = User::factory()->create();

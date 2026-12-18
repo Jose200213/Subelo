@@ -1,6 +1,6 @@
 <section class="chat-page" aria-labelledby="pregunta-titulo"
     x-data="{
-        estadoBot: '{{ $aviso ? 'error' : 'reposo' }}',
+        estadoBot: $wire.aviso ? 'error' : 'reposo',
         bajar() {
             this.$nextTick(() => {
                 if (this.$refs.stream) {

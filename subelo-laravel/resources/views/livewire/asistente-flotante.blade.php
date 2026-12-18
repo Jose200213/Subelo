@@ -1,5 +1,6 @@
 <div>
     @if ($activo)
+        {{-- El x-data no puede llevar datos de PHP que cambien: al cambiar, Alpine lo reinicia y el panel se cierra --}}
         <div class="bot-root"
             x-data="{
                 abierto: false,
@@ -7,7 +8,7 @@
                 aterrizado: false,
                 saludo: false,
                 timerSaludo: null,
-                estadoBot: '{{ $aviso ? 'error' : 'reposo' }}',
+                estadoBot: $wire.aviso ? 'error' : 'reposo',
                 mostrarSaludo() {
                     if (this.abierto || this.despegando) return;
                     this.saludo = true;
